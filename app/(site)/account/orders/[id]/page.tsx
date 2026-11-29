@@ -39,7 +39,7 @@ export default async function AccountOrderDetailPage({
         </Link>
 
         <p className="mt-10 text-xs tracking-[0.45em] uppercase text-black/40">
-          Paradise Angels
+          SYMNOR
         </p>
 
         <h1 className="mt-6 font-serif text-5xl tracking-[0.2em] uppercase">

@@ -80,7 +80,7 @@ export default function AccountOrdersPage() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
           <div>
             <p className="text-xs tracking-[0.45em] uppercase text-black/40">
-              Paradise Angels
+              SYMNOR
             </p>
 
             <h1 className="mt-8 font-serif text-5xl md:text-7xl tracking-[0.25em] uppercase">

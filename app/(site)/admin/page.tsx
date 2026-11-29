@@ -66,7 +66,7 @@ export default function AdminPage() {
     <main className="min-h-screen bg-black text-white px-10 md:px-20 py-28">
       <div className="max-w-7xl mx-auto">
         <p className="text-xs tracking-[0.4em] uppercase text-white/40">
-          Paradise Angels Admin
+          SYMNOR Admin
         </p>
 
         <h1 className="mt-6 text-4xl md:text-6xl font-serif tracking-[0.18em] uppercase">

@@ -105,7 +105,7 @@ export default function HeroEngine() {
         >
           <div className="text-center">
             <p className="mb-10 text-[10px] uppercase tracking-[0.65em] text-black/40">
-              Paradise Angels
+              SYMNOR
             </p>
 
             <h1 className="font-serif uppercase leading-[0.88] tracking-[0.16em] text-[17vw] md:text-[11vw]">

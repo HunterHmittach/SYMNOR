@@ -10,14 +10,14 @@ const CONVERSATIONS = [
     roman: "I",
     label: "General",
     title: "The house.",
-    note: "Questions about Paradise Angels, The First Wing or the world surrounding the collection.",
+    note: "Questions about SYMNOR, The First Wing or the world surrounding the collection.",
   },
   {
     number: "02",
     roman: "II",
     label: "Orders",
     title: "Aftercare.",
-    note: "Help with an order, delivery, return or the care of a Paradise Angels piece.",
+    note: "Help with an order, delivery, return or the care of a SYMNOR piece.",
   },
   {
     number: "03",
@@ -44,7 +44,7 @@ function openEmail(event: FormEvent<HTMLFormElement>) {
   const message = String(form.get("message") || "").trim();
   const recipient = RECIPIENTS[topic] || RECIPIENTS.General;
 
-  const subject = encodeURIComponent(`Paradise Angels — ${topic} — ${name}`);
+  const subject = encodeURIComponent(`SYMNOR — ${topic} — ${name}`);
   const body = encodeURIComponent(
     `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
   );
@@ -311,7 +311,7 @@ export default function ContactPage() {
 
       <footer className="flex min-h-[48vh] flex-col justify-between border-t border-[#f2efe8]/15 bg-[#0b0b0b] px-[4vw] pb-9 pt-20 text-[#f2efe8]">
         <div className="whitespace-nowrap [font-family:Times_New_Roman,Times,serif] text-[clamp(47px,10.8vw,162px)] leading-[0.8] tracking-[-0.055em]">
-          Paradise Angels
+          SYMNOR
         </div>
         <div className="flex justify-between gap-5 text-xs uppercase tracking-[0.13em] text-[#f2efe8]/60 max-[560px]:flex-col">
           <span>Amsterdam · Est. 2027</span>
@@ -320,7 +320,7 @@ export default function ContactPage() {
             <Link href="/about">Story</Link>
             <Link href="/contact">Contact</Link>
           </div>
-          <span>© {new Date().getFullYear()} Paradise Angels</span>
+          <span>© {new Date().getFullYear()} SYMNOR</span>
         </div>
       </footer>
     </div>

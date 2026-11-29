@@ -135,7 +135,7 @@ function OpeningDoor() {
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center text-[#f2efe8]"
         >
           <p className="mb-8 text-xs uppercase tracking-[0.25em] opacity-60">
-            Paradise Angels presents
+            SYMNOR presents
           </p>
           <h1 className="m-0 [font-family:Times_New_Roman,Times,serif] text-[clamp(64px,10vw,158px)] font-normal leading-[0.76] tracking-[-0.055em]">
             The Eighth
@@ -363,7 +363,7 @@ export default function AboutPage() {
                 </h2>
                 <div className="ml-auto mt-16 max-w-[590px] border-l border-black/20 pl-8 max-[560px]:mt-11 max-[560px]:pl-5">
                   <p className="m-0 text-lg leading-[1.75] text-black/70">
-                    Paradise Angels is being built in Amsterdam for 2027. It
+                    SYMNOR is being built in Amsterdam for 2027. It
                     begins with a refusal: clothing does not need noise to hold
                     meaning. Form, material and proportion can speak before a
                     logo does.
@@ -464,7 +464,7 @@ export default function AboutPage() {
 
       <footer className="flex min-h-[48vh] flex-col justify-between border-t border-[#f2efe8]/15 bg-[#0b0b0b] px-[4vw] pb-9 pt-20 text-[#f2efe8]">
         <div className="whitespace-nowrap [font-family:Times_New_Roman,Times,serif] text-[clamp(47px,10.8vw,162px)] leading-[0.8] tracking-[-0.055em]">
-          Paradise Angels
+          SYMNOR
         </div>
         <div className="flex justify-between gap-5 text-xs uppercase tracking-[0.13em] text-[#f2efe8]/60 max-[560px]:flex-col">
           <span>Amsterdam · Est. 2027</span>
@@ -473,7 +473,7 @@ export default function AboutPage() {
             <Link href="/about">Story</Link>
             <Link href="/contact">Contact</Link>
           </div>
-          <span>© {new Date().getFullYear()} Paradise Angels</span>
+          <span>© {new Date().getFullYear()} SYMNOR</span>
         </div>
       </footer>
     </div>

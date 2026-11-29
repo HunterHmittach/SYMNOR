@@ -36,7 +36,7 @@ export default function LogoMark() {
               transition={{ duration: 0.6 }}
               className="font-serif text-lg tracking-wide"
             >
-              PARADISE ANGELS
+              SYMNOR
             </motion.div>
           )}
         </AnimatePresence>

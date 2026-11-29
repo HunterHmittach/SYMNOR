@@ -190,7 +190,7 @@ export default function ProductPage() {
 
       <footer className="flex min-h-[48vh] flex-col justify-between bg-[#0b0b0b] px-[4vw] pb-[35px] pt-20 text-[#f2efe8]">
         <div className="[font-family:Times_New_Roman,Times,serif] text-[clamp(47px,10.8vw,162px)] leading-[0.8] tracking-[-0.055em]">
-          Paradise Angels
+          SYMNOR
         </div>
         <div className="flex justify-between gap-5 text-[9px] uppercase tracking-[0.13em] text-[#f2efe8]/60 max-[560px]:flex-col">
           <span>Amsterdam · Est. 2027</span>
@@ -198,7 +198,7 @@ export default function ProductPage() {
             <Link href="/shop">Collection</Link>
             <Link href="/about">Story</Link>
           </div>
-          <span>© {new Date().getFullYear()} Paradise Angels</span>
+          <span>© {new Date().getFullYear()} SYMNOR</span>
         </div>
       </footer>
 

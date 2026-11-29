@@ -138,7 +138,7 @@ export default function CheckoutPage() {
         <div className="flex items-start justify-between gap-8">
           <div>
             <p className="text-xs tracking-[0.45em] uppercase text-black/40">
-              Paradise Angels
+              SYMNOR
             </p>
 
             <h1 className="mt-8 font-serif text-5xl md:text-7xl tracking-[0.25em] uppercase">
@@ -264,7 +264,7 @@ export default function CheckoutPage() {
 
                     <p className="mt-6 text-black/50 leading-relaxed max-w-md">
                       Start payment to open the secure checkout form directly
-                      here, inside Paradise Angels.
+                      here, inside SYMNOR.
                     </p>
                   </div>
                 </div>

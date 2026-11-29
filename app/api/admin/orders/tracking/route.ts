@@ -50,14 +50,14 @@ export async function POST(req: Request) {
     }
 
     const emailResult = await resend.emails.send({
-      from: "Paradise Angels <orders@paradiseangels.nl>",
+      from: "SYMNOR <orders@paradiseangels.nl>",
       to: order.email,
-      subject: `Your Paradise Angels Order Has Shipped`,
+      subject: `Your SYMNOR Order Has Shipped`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 40px; background: #f4f3ef; color: #000;">
           <div style="max-width: 620px; margin: 0 auto; background: #fff; padding: 40px; border: 1px solid #e5e0d8;">
             <p style="font-size: 12px; letter-spacing: 6px; text-transform: uppercase; color: #777;">
-              Paradise Angels
+              SYMNOR
             </p>
 
             <h1 style="font-family: Georgia, serif; font-size: 32px; letter-spacing: 5px; font-weight: 400; text-transform: uppercase; margin-top: 24px;">
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
             </h1>
 
             <p style="margin-top: 30px; font-size: 15px; line-height: 1.8; color: #555;">
-              Your Paradise Angels order has been shipped.
+              Your SYMNOR order has been shipped.
             </p>
 
             <div style="margin-top: 36px; padding: 28px; background: #f4f3ef; border: 1px solid #e5e0d8; line-height: 1.9;">
@@ -75,7 +75,7 @@ export async function POST(req: Request) {
             </div>
 
             <p style="margin-top: 36px; font-size: 14px; color: #555;">
-              Thank you for shopping with Paradise Angels.
+              Thank you for shopping with SYMNOR.
             </p>
 
             <p style="margin-top: 50px; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: #777;">

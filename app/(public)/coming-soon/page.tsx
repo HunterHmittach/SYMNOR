@@ -6,7 +6,7 @@ export default function ComingSoon() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,241,234,0.16),transparent_52%)]" />
 
       <div className="absolute top-8 left-8 md:top-12 md:left-14 text-[10px] tracking-[0.6em] uppercase text-white/45">
-        Paradise Angels
+        SYMNOR
       </div>
 
       <div className="absolute top-8 right-8 md:top-12 md:right-14 text-[10px] tracking-[0.6em] uppercase text-white/45">

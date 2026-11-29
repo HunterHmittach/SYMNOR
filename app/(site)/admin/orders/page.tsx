@@ -12,7 +12,7 @@ export default async function AdminOrdersPage() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <p className="text-xs tracking-[0.45em] uppercase text-black/40">
-            Paradise Angels
+            SYMNOR
           </p>
 
           <h1 className="mt-6 font-serif text-5xl tracking-[0.2em] uppercase">

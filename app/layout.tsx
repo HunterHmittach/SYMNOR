@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/react";
 
 export const metadata = {
-  title: "Paradise Angels",
+  title: "SYMNOR",
   description: "Luxury Streetwear",
 };
 

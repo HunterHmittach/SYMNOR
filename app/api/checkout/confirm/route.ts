@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       "guest@paradiseangels.local";
 
     const customerName =
-      session.customer_details?.name || "Paradise Angels Customer";
+      session.customer_details?.name || "SYMNOR Customer";
 
     const { data: order, error: orderError } = await supabase
       .from("orders")
@@ -97,7 +97,7 @@ export async function POST(req: Request) {
       .join("");
 
     await resend.emails.send({
-      from: "Paradise Angels <orders@paradiseangels.nl>",
+      from: "SYMNOR <orders@paradiseangels.nl>",
       to: process.env.ORDER_EMAIL || "hunterhmittach@gmail.com",
       subject: `New paid order #${order.id}`,
       html: `
@@ -118,14 +118,14 @@ export async function POST(req: Request) {
     });
 
     await resend.emails.send({
-      from: "Paradise Angels <orders@paradiseangels.nl>",
+      from: "SYMNOR <orders@paradiseangels.nl>",
       to: customerEmail,
-      subject: `Paradise Angels — Order Confirmation #${order.id}`,
+      subject: `SYMNOR — Order Confirmation #${order.id}`,
       html: `
         <div style="font-family: Georgia, serif; background: #f4f3ef; padding: 48px; color: #111;">
           <div style="max-width: 620px; margin: 0 auto; background: #fff; padding: 42px;">
             <p style="letter-spacing: 6px; font-size: 12px; text-transform: uppercase; color: #777;">
-              Paradise Angels
+              SYMNOR
             </p>
 
             <h1 style="font-size: 34px; letter-spacing: 6px; font-weight: 400; text-transform: uppercase;">
@@ -147,7 +147,7 @@ export async function POST(req: Request) {
             </div>
 
             <p style="margin-top: 34px; font-family: Arial, sans-serif; color: #555;">
-              Paradise Angels will contact you with shipping updates.
+              SYMNOR will contact you with shipping updates.
             </p>
 
             <p style="margin-top: 50px; letter-spacing: 4px; font-size: 11px; text-transform: uppercase; color: #777;">

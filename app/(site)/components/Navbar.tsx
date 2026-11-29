@@ -102,10 +102,10 @@ export default function Navbar() {
 
         <Link
           href="/"
-          aria-label="Paradise Angels home"
+          aria-label="SYMNOR home"
           className="whitespace-nowrap [font-family:Times_New_Roman,Times,serif] text-[18.5px] uppercase tracking-[0.28em] max-[900px]:col-start-1 max-[900px]:row-start-1 max-[560px]:text-sm max-[560px]:tracking-[0.21em]"
         >
-          Paradise Angels
+          SYMNOR
         </Link>
 
         <nav
@@ -236,7 +236,7 @@ export default function Navbar() {
                     </p>
                   )}
                   <p className="text-[9px] leading-relaxed text-[#69655f]">
-                    By submitting, you ask Paradise Angels to contact you about
+                    By submitting, you ask SYMNOR to contact you about
                     access to The First Wing.
                   </p>
                 </form>

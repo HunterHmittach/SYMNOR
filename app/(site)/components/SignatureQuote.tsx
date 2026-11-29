@@ -23,7 +23,7 @@ export default function SignatureQuote() {
         </h2>
 
         <p className="mt-14 text-white/45 text-sm tracking-[0.35em] uppercase">
-          Paradise Angels
+          SYMNOR
         </p>
       </motion.div>
     </section>

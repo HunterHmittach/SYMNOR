@@ -32,7 +32,7 @@ export default async function AdminWishlistsPage() {
     <main className="min-h-screen bg-black text-white px-10 md:px-20 py-28">
       <div className="max-w-7xl mx-auto">
         <p className="text-xs tracking-[0.45em] uppercase text-white/40">
-          Paradise Angels Admin
+          SYMNOR Admin
         </p>
 
         <h1 className="mt-6 font-serif text-5xl tracking-[0.2em] uppercase">

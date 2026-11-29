@@ -87,7 +87,7 @@ export default function NewProductPage() {
     <main className="min-h-screen bg-black text-white px-10 md:px-20 py-24">
       <div className="max-w-3xl mx-auto">
         <p className="text-xs tracking-[0.4em] uppercase text-white/40">
-          Paradise Angels Admin
+          SYMNOR Admin
         </p>
 
         <h1 className="mt-6 text-4xl md:text-6xl font-serif tracking-[0.18em] uppercase">
@@ -122,7 +122,7 @@ export default function NewProductPage() {
               onChange={(e) => setDescription(e.target.value)}
               required
               rows={5}
-              placeholder="A refined Paradise Angels piece..."
+              placeholder="A refined SYMNOR piece..."
               className="w-full bg-transparent border border-white/20 p-4 outline-none focus:border-white transition resize-none"
             />
           </div>

@@ -44,7 +44,7 @@ export default function AccountPage() {
     return (
       <main className="min-h-screen bg-[#f4f3ef] text-black px-10 md:px-24 pt-40 pb-28">
         <p className="text-xs tracking-[0.45em] uppercase text-black/40">
-          Paradise Angels
+          SYMNOR
         </p>
 
         <h1 className="mt-8 font-serif text-5xl md:text-7xl tracking-[0.25em] uppercase">
@@ -58,7 +58,7 @@ export default function AccountPage() {
     <main className="min-h-screen bg-[#f4f3ef] text-black px-10 md:px-24 pt-40 pb-28">
       <div className="max-w-5xl mx-auto">
         <p className="text-xs tracking-[0.45em] uppercase text-black/40">
-          Paradise Angels
+          SYMNOR
         </p>
 
         <h1 className="mt-8 font-serif text-5xl md:text-7xl tracking-[0.25em] uppercase">

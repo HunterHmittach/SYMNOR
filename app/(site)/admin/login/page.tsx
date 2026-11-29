@@ -70,7 +70,7 @@ export default function LoginPage() {
       <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-20 items-center">
         <section>
           <p className="text-xs tracking-[0.45em] uppercase text-black/40">
-            Paradise Angels
+            SYMNOR
           </p>
 
           <h1 className="mt-8 font-serif text-5xl md:text-7xl tracking-[0.25em] uppercase leading-tight">
@@ -78,7 +78,7 @@ export default function LoginPage() {
           </h1>
 
           <p className="mt-10 max-w-md text-black/60 leading-relaxed">
-            Sign in to view your orders, wishlist and Paradise Angels account.
+            Sign in to view your orders, wishlist and SYMNOR account.
           </p>
         </section>
 

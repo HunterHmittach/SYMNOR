@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     }
 
     await resend.emails.send({
-      from: "Paradise Angels <onboarding@resend.dev>",
+      from: "SYMNOR <onboarding@resend.dev>",
       to: process.env.CONTACT_TO_EMAIL || "hunterhmittach@gmail.com",
       subject: `New contact message from ${name}`,
       replyTo: email,

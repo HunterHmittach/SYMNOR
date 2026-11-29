@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       "guest@paradiseangels.local";
 
     const customerName =
-      session.customer_details?.name || "Paradise Angels Customer";
+      session.customer_details?.name || "SYMNOR Customer";
 
     const { data: order, error } = await supabase
       .from("orders")
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
     }
 
     await resend.emails.send({
-      from: "Paradise Angels <onboarding@resend.dev>",
+      from: "SYMNOR <onboarding@resend.dev>",
       to: process.env.ORDER_EMAIL || "hunterhmittach@gmail.com",
       subject: `New paid order #${order.id}`,
       html: `
@@ -67,9 +67,9 @@ export async function POST(req: Request) {
 
     if (customerEmail !== "guest@paradiseangels.local") {
       await resend.emails.send({
-        from: "Paradise Angels <onboarding@resend.dev>",
+        from: "SYMNOR <onboarding@resend.dev>",
         to: customerEmail,
-        subject: `Paradise Angels order confirmation #${order.id}`,
+        subject: `SYMNOR order confirmation #${order.id}`,
         html: `
           <h2>Order Confirmed</h2>
           <p>Thank you for your order, ${customerName}.</p>
