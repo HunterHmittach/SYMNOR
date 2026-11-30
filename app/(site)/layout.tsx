@@ -1,16 +1,15 @@
-"use client";
-
+import type { ReactNode } from "react";
 import Navbar from "./components/Navbar";
 
 export default function SiteLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   return (
     <>
       <Navbar />
-      <main>{children}</main>
+      {children}
     </>
   );
 }

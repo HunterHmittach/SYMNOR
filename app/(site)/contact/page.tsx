@@ -1,328 +1,574 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 
-const CONVERSATIONS = [
-  {
-    number: "01",
-    roman: "I",
-    label: "General",
-    title: "The house.",
-    note: "Questions about SYMNOR, The First Wing or the world surrounding the collection.",
-  },
-  {
-    number: "02",
-    roman: "II",
-    label: "Orders",
-    title: "Aftercare.",
-    note: "Help with an order, delivery, return or the care of a SYMNOR piece.",
-  },
-  {
-    number: "03",
-    roman: "III",
-    label: "Press & partnerships",
-    title: "Creative dialogue.",
-    note: "Editorial requests, partnerships and considered creative collaborations.",
-  },
+const displayFont = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
+const CONTACT_EMAIL = "symnorofficial@gmail.com";
+const TOPICS = [
+  { value: "General", title: "General enquiries", description: "Questions about SYMNOR and The First Wing." },
+  { value: "Orders", title: "Orders & care", description: "Help with an order, delivery, return or garment care." },
+  { value: "Press & partnerships", title: "Press & partnerships", description: "Editorial requests and creative collaborations." },
 ] as const;
+type ContactTopic = (typeof TOPICS)[number]["value"];
 
-const RECIPIENTS: Record<string, string> = {
-  General: "contact@paradiseangels.nl",
-  Orders: "orders@paradiseangels.nl",
-  "Press & partnerships": "contact@paradiseangels.nl",
-};
-
-function openEmail(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-
-  const form = new FormData(event.currentTarget);
-  const name = String(form.get("name") || "").trim();
-  const email = String(form.get("email") || "").trim();
-  const topic = String(form.get("topic") || "General");
-  const message = String(form.get("message") || "").trim();
-  const recipient = RECIPIENTS[topic] || RECIPIENTS.General;
-
-  const subject = encodeURIComponent(`SYMNOR — ${topic} — ${name}`);
-  const body = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
-  );
-
-  window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-}
-
-function SignalLine() {
-  const reduceMotion = useReducedMotion();
-
+function SymnorWordmark() {
   return (
-    <div aria-hidden="true" className="relative h-full min-h-[410px] w-full">
-      <span className="absolute inset-y-[7%] left-1/2 w-px bg-[#f2efe8]/25" />
-      <span className="absolute left-1/2 top-[7%] h-3 w-3 -translate-x-1/2 rounded-full border border-[#f2efe8]/45" />
-      <span className="absolute bottom-[7%] left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border border-[#f2efe8]/45" />
-      <motion.span
-        className="absolute left-1/2 top-[8%] h-20 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#f2efe8] to-transparent"
-        animate={reduceMotion ? undefined : { top: ["8%", "72%", "8%"] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <span className="absolute left-[calc(50%+20px)] top-1/2 -translate-y-1/2 whitespace-nowrap text-xs uppercase tracking-[0.22em] text-[#f2efe8]/50 [writing-mode:vertical-rl]">
-        A line remains open
-      </span>
-    </div>
+    <svg viewBox="-2.9106 -2.9106 421.7092 70.5012" role="img" aria-label="SYMNOR">
+      <g fill="currentColor" transform="translate(-169.224 -9.091)">
+        <path
+          transform="translate(165.000 72.891) scale(0.088 -0.088)"
+          d="M258 -10Q159 -10 103.5 29.5Q48 69 48 128Q48 198 120 198Q121 100 156.5 50.0Q192 0 265 0Q329 0 368.5 37.5Q408 75 408 148Q408 193 391.5 221.0Q375 249 338.5 271.5Q302 294 243 321Q212 336 179.5 353.5Q147 371 119.5 395.5Q92 420 75.5 455.5Q59 491 59 540Q59 630 116.5 677.0Q174 724 270 724Q329 724 372.5 708.0Q416 692 440.5 666.0Q465 640 465 609Q465 580 443.0 563.5Q421 547 386 547Q386 630 359.0 672.0Q332 714 269 714Q211 714 176.5 679.0Q142 644 142 576Q142 527 160.0 497.0Q178 467 214.5 445.5Q251 424 306 398Q356 375 398.5 350.0Q441 325 467.0 287.0Q493 249 493 187Q493 96 431.5 43.0Q370 -10 258 -10Z"
+        />
+        <path
+          transform="translate(220.872 72.891) scale(0.088 -0.088)"
+          d="M159 0V10H182Q264 10 264 82V313L86 651Q70 681 55.0 692.5Q40 704 15 704H-5V714H270V704H236Q190 704 190 677Q190 659 210 619L296 453Q317 413 333.5 379.0Q350 345 360 322Q372 345 389.5 380.0Q407 415 427 453L503 600Q527 645 527 669Q527 689 511.0 696.5Q495 704 461 704H421V714H635V704H610Q586 704 568.5 687.0Q551 670 528 626L365 311V82Q365 10 447 10H470V0Z"
+        />
+        <path
+          transform="translate(285.872 72.891) scale(0.088 -0.088)"
+          d="M38 0V10H77Q159 10 159 82V636Q159 704 77 704H38V714H241L496 112L717 714H900V704H887Q805 704 805 632V82Q805 10 887 10H900V0H634V10H637Q670 10 689.5 28.0Q709 46 709 82V662L466 0H442L169 649V82Q169 10 251 10H269V0Z"
+        />
+        <path
+          transform="translate(377.416 72.891) scale(0.088 -0.088)"
+          d="M38 0V10H67Q149 10 149 82V636Q149 704 67 704H38V714H233L614 143V632Q614 704 532 704H504V714H735V704H706Q624 704 624 632V0H594L159 652V82Q159 10 241 10H269V0Z"
+        />
+        <path
+          transform="translate(453.560 72.891) scale(0.088 -0.088)"
+          d="M371 -10Q265 -10 195.0 36.0Q125 82 90.5 165.0Q56 248 56 359Q56 470 90.5 552.0Q125 634 195.5 679.5Q266 725 372 725Q473 725 542.5 679.5Q612 634 648.5 551.5Q685 469 685 358Q685 247 648.5 164.5Q612 82 542.0 36.0Q472 -10 371 -10ZM371 0Q478 0 526.0 85.0Q574 170 574 358Q574 546 526.0 630.5Q478 715 372 715Q265 715 216.0 630.5Q167 546 167 358Q167 170 215.5 85.0Q264 0 371 0Z"
+        />
+        <path
+          transform="translate(526.856 72.891) scale(0.088 -0.088)"
+          d="M38 0V10H51Q133 10 133 82V636Q133 704 51 704H38V714H307Q437 714 500.5 665.5Q564 617 564 527Q564 469 540.5 431.5Q517 394 480.5 373.0Q444 352 405 341L546 121Q587 57 611.0 33.5Q635 10 659 10H662V0H648Q601 0 570.5 3.5Q540 7 520.0 16.0Q500 25 484.5 42.5Q469 60 451 88L297 333H234V82Q234 10 316 10H329V0ZM304 343Q387 343 422.0 383.5Q457 424 457 520Q457 619 421.0 661.5Q385 704 302 704H234V343Z"
+        />
+      </g>
+    </svg>
   );
 }
+
 
 export default function ContactPage() {
-  const reduceMotion = useReducedMotion();
-  const [selectedTopic, setSelectedTopic] = useState("General");
+  const [selectedTopic, setSelectedTopic] = useState<ContactTopic>("General");
+  const [submitState, setSubmitState] = useState<"idle" | "sending" | "sent">("idle");
+  const [requestError, setRequestError] = useState("");
+  const formSectionRef = useRef<HTMLDivElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+  const pendingRef = useRef(false);
+  const requestRef = useRef<{ payload: string; key: string } | null>(null);
 
-  function chooseDirection(topic: string) {
+  function chooseTopic(topic: ContactTopic) {
+    if (pendingRef.current) return;
     setSelectedTopic(topic);
-    document.getElementById("contact-form")?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "center",
+    setSubmitState("idle");
+    setRequestError("");
+    window.requestAnimationFrame(() => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      formSectionRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      messageRef.current?.focus({ preventScroll: true });
     });
   }
 
+  function startAnotherMessage() {
+    requestRef.current = null;
+    setSubmitState("idle");
+    setRequestError("");
+    window.requestAnimationFrame(() => nameRef.current?.focus());
+  }
+
+  async function submitMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pendingRef.current) return;
+    const values = new FormData(event.currentTarget);
+    const name = String(values.get("name") || "").trim();
+    const email = String(values.get("email") || "").trim();
+    const message = String(values.get("message") || "").trim();
+    if (!name || !email || !message) {
+      setRequestError("Please complete your name, email address and message.");
+      return;
+    }
+
+    const payload = JSON.stringify({ name, email, topic: selectedTopic, message });
+    if (requestRef.current?.payload !== payload) {
+      requestRef.current = { payload, key: `symnor-contact-${crypto.randomUUID()}` };
+    }
+
+    pendingRef.current = true;
+    setSubmitState("sending");
+    setRequestError("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 25_000);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Idempotency-Key": requestRef.current.key,
+        },
+        body: payload,
+        signal: controller.signal,
+      });
+      const result: { success?: boolean; error?: string } | null = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        setRequestError(typeof result?.error === "string"
+          ? result.error
+          : "We could not confirm your submission. Please try again.");
+        setSubmitState("idle");
+        return;
+      }
+      setSubmitState("sent");
+      requestRef.current = null;
+      window.requestAnimationFrame(() => successRef.current?.focus({ preventScroll: true }));
+    } catch {
+      setRequestError("We could not confirm your submission. Please try again.");
+      setSubmitState("idle");
+    } finally {
+      window.clearTimeout(timeout);
+      pendingRef.current = false;
+    }
+  }
+
   return (
-    <div className="min-h-screen overflow-clip bg-[#0b0b0b] [font-family:Arial,Helvetica,sans-serif]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-40 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 180 180\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.9\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\' opacity=\'.65\'/%3E%3C/svg%3E")',
-        }}
-      />
+    <div className={`symnor-contact-page ${bodyFont.className}`}>
+      <section className="symnor-contact-layout" aria-labelledby="symnor-contact-title">
+        <div className="symnor-contact-introduction">
+          <p className="symnor-contact-label">Contact SYMNOR</p>
+          <h1 id="symnor-contact-title" className={displayFont.className}>Let’s<br /><em>begin.</em></h1>
+          <p className="symnor-contact-lead">For questions about the house, The First Wing or a collaboration, write to us below.</p>
 
-      <main className="pt-[83px]">
-        <section className="grid min-h-[calc(100svh-83px)] grid-cols-[0.72fr_1.28fr] border-b border-[#f2efe8]/15 max-[900px]:grid-cols-1">
-          <div className="relative grid min-h-[calc(100svh-83px)] grid-cols-[1fr_110px] overflow-hidden border-r border-[#f2efe8]/15 bg-[#0b0b0b] text-[#f2efe8] max-[900px]:min-h-[68svh] max-[900px]:border-b max-[900px]:border-r-0 max-[560px]:grid-cols-[1fr_76px]">
-            <div className="flex flex-col justify-between px-[4vw] py-[5vw] max-[900px]:px-6 max-[900px]:py-10">
-              <p className="m-0 text-xs uppercase tracking-[0.22em] text-[#f2efe8]/55">
-                Correspondence · 001
-              </p>
-
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 36 }}
-                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <h1 className="m-0 [font-family:Times_New_Roman,Times,serif] text-[clamp(62px,8vw,124px)] font-normal leading-[0.78] tracking-[-0.055em]">
-                  Send
-                  <br />
-                  <em className="font-normal">a signal.</em>
-                </h1>
-                <p className="mb-0 mt-10 max-w-[460px] text-base leading-[1.7] text-[#f2efe8]/65">
-                  Every exchange begins with a line. Choose the right one and
-                  we will continue the conversation from there.
-                </p>
-              </motion.div>
-
-              <div className="flex items-end justify-between gap-5 text-xs uppercase tracking-[0.18em] text-[#f2efe8]/50">
-                <span>Amsterdam</span>
-                <span>Private correspondence</span>
-              </div>
-            </div>
-
-            <div className="border-l border-[#f2efe8]/15">
-              <SignalLine />
-            </div>
-          </div>
-
-          <div className="flex items-center bg-[#f2efe8] px-[8vw] py-[8vw] text-[#0b0b0b] max-[900px]:px-6 max-[900px]:py-20">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 30 }}
-              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              transition={{ delay: 0.15, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full max-w-[720px]"
-            >
-              <p className="m-0 text-xs uppercase tracking-[0.22em] opacity-50">
-                Write to the house
-              </p>
-              <h2 className="mb-14 mt-5 [font-family:Times_New_Roman,Times,serif] text-[clamp(45px,5.5vw,82px)] font-normal leading-[0.88] tracking-[-0.05em]">
-                Begin your
-                <br />
-                <em className="font-normal">correspondence.</em>
-              </h2>
-
-              <form
-                id="contact-form"
-                onSubmit={openEmail}
-                className="grid scroll-mt-[110px] grid-cols-2 gap-x-7 max-[560px]:grid-cols-1"
-              >
-                <label className="group border-b border-black/25 py-5">
-                  <span className="block text-xs uppercase tracking-[0.17em] opacity-50">
-                    01 · Name
-                  </span>
-                  <input
-                    name="name"
-                    autoComplete="name"
-                    required
-                    placeholder="Your name"
-                    className="mt-3 w-full rounded-none border-0 bg-transparent p-0 text-base outline-none placeholder:text-black/30"
-                  />
-                </label>
-
-                <label className="group border-b border-black/25 py-5">
-                  <span className="block text-xs uppercase tracking-[0.17em] opacity-50">
-                    02 · Email
-                  </span>
-                  <input
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    placeholder="you@example.com"
-                    className="mt-3 w-full rounded-none border-0 bg-transparent p-0 text-base outline-none placeholder:text-black/30"
-                  />
-                </label>
-
-                <label className="col-span-full border-b border-black/25 py-5">
-                  <span className="block text-xs uppercase tracking-[0.17em] opacity-50">
-                    03 · Direction
-                  </span>
-                  <select
-                    name="topic"
-                    value={selectedTopic}
-                    onChange={(event) => setSelectedTopic(event.target.value)}
-                    className="mt-3 w-full cursor-pointer rounded-none border-0 bg-transparent p-0 text-base outline-none"
-                  >
-                    <option>General</option>
-                    <option>Orders</option>
-                    <option>Press &amp; partnerships</option>
-                  </select>
-                </label>
-
-                <label className="col-span-full border-b border-black/25 py-5">
-                  <span className="block text-xs uppercase tracking-[0.17em] opacity-50">
-                    04 · Message
-                  </span>
-                  <textarea
-                    name="message"
-                    required
-                    rows={4}
-                    placeholder="Write your message"
-                    className="mt-3 w-full resize-none rounded-none border-0 bg-transparent p-0 text-base leading-[1.65] outline-none placeholder:text-black/30"
-                  />
-                </label>
-
-                <div className="col-span-full mt-8 flex items-center justify-between gap-7 max-[560px]:flex-col max-[560px]:items-start">
-                  <p className="m-0 max-w-[300px] text-xs leading-[1.55] text-black/45">
-                    This opens your email app so you can review and send the
-                    message yourself.
-                  </p>
-                  <button
-                    type="submit"
-                    className="group flex min-h-[56px] min-w-[245px] items-center justify-between border border-black bg-black px-6 text-xs uppercase tracking-[0.18em] text-[#f2efe8] transition-colors hover:bg-transparent hover:text-black max-[560px]:w-full"
-                  >
-                    Continue in email
-                    <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
-                      →
-                    </span>
-                  </button>
-                </div>
-              </form>
-            </motion.div>
-          </div>
-        </section>
-
-        <section className="bg-[#d8d4cb] px-[4vw] py-[10vw] text-[#0b0b0b] max-[900px]:px-5 max-[900px]:py-24">
-          <div className="mb-16 grid grid-cols-[0.6fr_1.4fr] gap-8 max-[900px]:grid-cols-1">
-            <p className="m-0 text-xs uppercase tracking-[0.22em] opacity-50">
-              Correspondence index
-            </p>
-            <h2 className="m-0 [font-family:Times_New_Roman,Times,serif] text-[clamp(49px,7vw,108px)] font-normal leading-[0.85] tracking-[-0.055em]">
-              Three paths.
-              <br />
-              <em className="font-normal">One house.</em>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-3 border-y border-black/20 max-[900px]:grid-cols-1">
-            {CONVERSATIONS.map((conversation, index) => (
+          <div className="symnor-contact-topics" role="group" aria-label="Choose a topic">
+            {TOPICS.map((topic) => (
               <button
-                key={conversation.number}
                 type="button"
-                onClick={() => chooseDirection(conversation.label)}
-                className={`group flex min-h-[470px] flex-col items-start justify-between bg-transparent p-[3.5vw] text-left transition-colors duration-500 hover:bg-[#0b0b0b] hover:text-[#f2efe8] focus-visible:bg-[#0b0b0b] focus-visible:text-[#f2efe8] focus-visible:outline-none max-[900px]:min-h-[360px] max-[900px]:p-7 ${
-                  index > 0
-                    ? "border-l border-black/20 max-[900px]:border-l-0 max-[900px]:border-t"
-                    : ""
-                }`}
+                key={topic.value}
+                aria-pressed={selectedTopic === topic.value}
+                aria-controls="symnor-contact-form-section"
+                disabled={submitState === "sending"}
+                onClick={() => chooseTopic(topic.value)}
               >
-                <span className="flex w-full items-center justify-between text-xs uppercase tracking-[0.18em] opacity-50">
-                  <span>{conversation.number} · {conversation.label}</span>
-                  <span aria-hidden="true">↑</span>
-                </span>
-
-                <span
-                  aria-hidden="true"
-                  className="my-8 block [font-family:Times_New_Roman,Times,serif] text-[clamp(105px,12vw,190px)] italic leading-[0.7] opacity-15 transition-opacity duration-500 group-hover:opacity-30"
-                >
-                  {conversation.roman}
-                </span>
-
-                <span>
-                  <span className="block [font-family:Times_New_Roman,Times,serif] text-[clamp(35px,3.4vw,54px)] leading-[0.9]">
-                    {conversation.title}
-                  </span>
-                  <span className="mt-6 block max-w-[330px] text-base leading-[1.65] opacity-60">
-                    {conversation.note}
-                  </span>
-                  <span className="mt-9 inline-flex items-center gap-7 border-b border-current/40 pb-2 text-xs uppercase tracking-[0.16em]">
-                    Choose this direction <span aria-hidden="true">↑</span>
-                  </span>
-                </span>
+                <span>{topic.title}</span>
+                <span>{topic.description}</span>
               </button>
             ))}
           </div>
-        </section>
-
-        <section className="grid min-h-[64vh] grid-cols-2 border-t border-[#f2efe8]/15 bg-[#0b0b0b] text-[#f2efe8] max-[900px]:grid-cols-1">
-          <div className="flex items-end border-r border-[#f2efe8]/15 p-[4vw] max-[900px]:min-h-[32vh] max-[900px]:border-b max-[900px]:border-r-0 max-[900px]:p-6">
-            <p className="m-0 text-xs uppercase tracking-[0.2em] text-[#f2efe8]/50">
-              Follow the process · Amsterdam
-            </p>
+          <div className="symnor-contact-direct">
+            <span>Direct correspondence</span>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
-          <div className="flex items-center px-[8vw] py-[9vw] max-[900px]:px-6 max-[900px]:py-20">
-            <div>
-              <p className="m-0 text-xs uppercase tracking-[0.2em] text-[#f2efe8]/50">
-                Social correspondence
-              </p>
-              <a
-                href="https://www.instagram.com/houseofparadiseangels/"
-                target="_blank"
-                rel="noreferrer"
-                className="group mt-7 inline-flex items-end gap-7 [font-family:Times_New_Roman,Times,serif] text-[clamp(41px,6vw,91px)] leading-[0.9] tracking-[-0.045em]"
-              >
-                Instagram
-                <span className="mb-2 text-lg transition-transform group-hover:translate-x-2" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-              <p className="mt-7 text-base text-[#f2efe8]/55">
-                @houseofparadiseangels
-              </p>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="flex min-h-[48vh] flex-col justify-between border-t border-[#f2efe8]/15 bg-[#0b0b0b] px-[4vw] pb-9 pt-20 text-[#f2efe8]">
-        <div className="whitespace-nowrap [font-family:Times_New_Roman,Times,serif] text-[clamp(47px,10.8vw,162px)] leading-[0.8] tracking-[-0.055em]">
-          SYMNOR
         </div>
-        <div className="flex justify-between gap-5 text-xs uppercase tracking-[0.13em] text-[#f2efe8]/60 max-[560px]:flex-col">
-          <span>Amsterdam · Est. 2027</span>
-          <div className="flex gap-[22px]">
+
+        <div id="symnor-contact-form-section" ref={formSectionRef} className="symnor-contact-form-section">
+          {submitState === "sent" ? (
+            <div ref={successRef} tabIndex={-1} className="symnor-contact-success" role="status">
+              <p className="symnor-contact-label">Thank you</p>
+              <h2 className={displayFont.className}>Message<br /><em>submitted.</em></h2>
+              <p>Your message has been submitted to SYMNOR. We’ll reply to the email address you provided.</p>
+              <button type="button" className="symnor-contact-submit" onClick={startAnotherMessage}>Send another message</button>
+              <Link href="/shop" className="symnor-contact-text-link">Explore The First Wing</Link>
+            </div>
+          ) : (
+            <>
+              <p className="symnor-contact-label">Write to the house</p>
+              <h2 id="symnor-contact-form-title" className={displayFont.className}>Your <em>message.</em></h2>
+              <form onSubmit={submitMessage} aria-labelledby="symnor-contact-form-title" aria-busy={submitState === "sending"}>
+                <fieldset disabled={submitState === "sending"} className="symnor-contact-fields">
+                  <div className="symnor-contact-field-row">
+                    <label htmlFor="symnor-contact-name">
+                      <span>Name</span>
+                      <input ref={nameRef} id="symnor-contact-name" name="name" autoComplete="name" required maxLength={80} />
+                    </label>
+                    <label htmlFor="symnor-contact-email">
+                      <span>Email address</span>
+                      <input id="symnor-contact-email" name="email" type="email" autoComplete="email" required maxLength={254} />
+                    </label>
+                  </div>
+                  <label htmlFor="symnor-contact-topic">
+                    <span>Topic</span>
+                    <select id="symnor-contact-topic" name="topic" value={selectedTopic} onChange={(event) => setSelectedTopic(event.target.value as ContactTopic)}>
+                      {TOPICS.map((topic) => <option key={topic.value} value={topic.value}>{topic.title}</option>)}
+                    </select>
+                  </label>
+                  <label htmlFor="symnor-contact-message">
+                    <span>Message</span>
+                    <textarea ref={messageRef} id="symnor-contact-message" name="message" required rows={6} maxLength={5000} aria-describedby="symnor-contact-message-limit" />
+                  </label>
+                  <p id="symnor-contact-message-limit" className="symnor-contact-field-help">Up to 5,000 characters.</p>
+                  {requestError && <p className="symnor-contact-error" role="alert">{requestError}</p>}
+                  <button type="submit" className="symnor-contact-submit">{submitState === "sending" ? "Sending…" : "Send message"}</button>
+                </fieldset>
+              </form>
+              <p className="symnor-contact-form-note">You can also write directly to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+            </>
+          )}
+        </div>
+      </section>
+
+      <footer className="symnor-contact-footer">
+        <Link href="/" className="symnor-contact-footer-logo" aria-label="SYMNOR home"><SymnorWordmark /></Link>
+        <div className="symnor-contact-footer-row">
+          <span>Tangier / Amsterdam</span>
+          <nav aria-label="Footer">
             <Link href="/shop">Collection</Link>
             <Link href="/about">Story</Link>
-            <Link href="/contact">Contact</Link>
-          </div>
+            <Link href="/contact" aria-current="page">Contact</Link>
+          </nav>
           <span>© {new Date().getFullYear()} SYMNOR</span>
         </div>
       </footer>
+
+      <style>{`
+        .symnor-contact-page {
+          --contact-ink: #141414;
+          --contact-ivory: #f4f1ea;
+          --contact-tide: #213b40;
+          padding-top: 83px;
+          background: var(--contact-ivory);
+          color: var(--contact-ink);
+          font-size: 16px;
+          -webkit-font-smoothing: antialiased;
+        }
+        .symnor-contact-page * {
+          box-sizing: border-box;
+        }
+        .symnor-contact-page h1,
+        .symnor-contact-page h2,
+        .symnor-contact-page p {
+          margin: 0;
+        }
+        .symnor-contact-page a {
+          color: inherit;
+          text-decoration: none;
+        }
+        .symnor-contact-page button {
+          font: inherit;
+          cursor: pointer;
+        }
+        .symnor-contact-page em {
+          font-weight: 400;
+        }
+        .symnor-contact-page a:focus-visible,
+        .symnor-contact-page button:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 5px;
+        }
+        .symnor-contact-layout {
+          display: grid;
+          grid-template-columns: 1fr 1.1fr;
+          min-height: calc(100svh - 83px);
+        }
+        .symnor-contact-label {
+          font-size: 14px;
+          line-height: 1.6;
+          letter-spacing: .1em;
+          text-transform: uppercase;
+        }
+        .symnor-contact-introduction {
+          padding: 64px 5vw;
+          background: var(--contact-tide);
+          color: var(--contact-ivory);
+        }
+        .symnor-contact-introduction h1 {
+          margin-top: 28px;
+          font-size: clamp(76px, 8vw, 120px);
+          font-weight: 400;
+          line-height: .9;
+          letter-spacing: -.04em;
+        }
+        .symnor-contact-introduction h1 em {
+          color: #e3c776;
+        }
+        .symnor-contact-lead {
+          max-width: 430px;
+          margin-top: 30px !important;
+          font-size: 17px;
+          line-height: 1.85;
+          color: #dddcd4;
+        }
+        .symnor-contact-topics {
+          display: grid;
+          margin-top: 36px;
+          border-top: 1px solid #f4f1ea40;
+        }
+        .symnor-contact-topics button {
+          display: grid;
+          gap: 6px;
+          padding: 18px 16px;
+          border: 0;
+          border-bottom: 1px solid #f4f1ea40;
+          border-left: 2px solid transparent;
+          background: transparent;
+          color: #f4f1ea;
+          text-align: left;
+          transition: background .25s, border-color .25s;
+        }
+        .symnor-contact-topics button[aria-pressed="true"] {
+          border-left-color: #e3c776;
+          background: #f4f1ea0d;
+        }
+        .symnor-contact-topics button:hover {
+          background: #f4f1ea14;
+        }
+        .symnor-contact-topics button > span:first-child {
+          font-size: 16px;
+          line-height: 1.5;
+        }
+        .symnor-contact-topics button > span + span {
+          color: #dddcd4;
+          font-size: 14px;
+          line-height: 1.7;
+        }
+        .symnor-contact-topics button:disabled {
+          cursor: wait;
+          opacity: .6;
+        }
+        .symnor-contact-direct {
+          display: grid;
+          gap: 10px;
+          margin-top: 32px;
+          font-size: 14px;
+          line-height: 1.7;
+        }
+        .symnor-contact-direct > span {
+          color: #dddcd4;
+        }
+        .symnor-contact-direct a {
+          width: fit-content;
+          border-bottom: 1px solid #f4f1ea80;
+          overflow-wrap: anywhere;
+        }
+        .symnor-contact-form-section {
+          align-self: center;
+          padding: 64px 5vw;
+          scroll-margin-top: 108px;
+        }
+        .symnor-contact-form-section h2 {
+          margin-top: 24px;
+          margin-bottom: 36px;
+          font-size: clamp(48px, 5vw, 72px);
+          font-weight: 400;
+          line-height: 1;
+          letter-spacing: -.035em;
+        }
+        .symnor-contact-fields {
+          display: grid;
+          min-width: 0;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          gap: 24px;
+        }
+        .symnor-contact-field-row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+        .symnor-contact-fields label {
+          display: grid;
+          min-width: 0;
+          gap: 10px;
+        }
+        .symnor-contact-fields label > span {
+          font-size: 14px;
+          line-height: 1.6;
+        }
+        .symnor-contact-fields input,
+        .symnor-contact-fields select,
+        .symnor-contact-fields textarea {
+          width: 100%;
+          min-width: 0;
+          min-height: 48px;
+          padding: 12px;
+          border: 1px solid #14141455;
+          border-radius: 0;
+          background: transparent;
+          color: #141414;
+          font: inherit;
+          font-size: 16px;
+          line-height: 1.6;
+        }
+        .symnor-contact-fields textarea {
+          min-height: 170px;
+          resize: vertical;
+        }
+        .symnor-contact-fields select {
+          appearance: none;
+          cursor: pointer;
+          padding-right: 42px;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23141414' stroke-width='1.5'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 14px center;
+        }
+        .symnor-contact-fields input:focus-visible,
+        .symnor-contact-fields select:focus-visible,
+        .symnor-contact-fields textarea:focus-visible {
+          outline: 2px solid #213b40;
+          outline-offset: 2px;
+        }
+        .symnor-contact-field-help {
+          margin-top: -12px !important;
+          font-size: 14px;
+          line-height: 1.6;
+          color: #59564f;
+        }
+        .symnor-contact-submit {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          min-height: 54px;
+          padding: 15px 24px;
+          border: 1px solid #141414;
+          background: #141414;
+          color: #f4f1ea;
+          font-size: 16px;
+          line-height: 1.5;
+          transition: background .25s, border-color .25s;
+        }
+        .symnor-contact-submit:hover {
+          background: #213b40;
+          border-color: #213b40;
+        }
+        .symnor-contact-fields:disabled {
+          opacity: .65;
+        }
+        .symnor-contact-fields:disabled .symnor-contact-submit {
+          cursor: wait;
+        }
+        .symnor-contact-error {
+          font-size: 14px;
+          line-height: 1.8;
+          color: #932d27;
+        }
+        .symnor-contact-form-note {
+          margin-top: 20px !important;
+          font-size: 14px;
+          line-height: 1.8;
+          color: #59564f;
+        }
+        .symnor-contact-form-note a {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+          overflow-wrap: anywhere;
+        }
+        .symnor-contact-success > p:not(.symnor-contact-label) {
+          max-width: 480px;
+          font-size: 17px;
+          line-height: 1.85;
+          color: #59564f;
+        }
+        .symnor-contact-success .symnor-contact-submit {
+          margin-top: 32px;
+        }
+        .symnor-contact-text-link {
+          display: block;
+          width: fit-content;
+          margin-top: 24px;
+          padding-bottom: 6px;
+          border-bottom: 1px solid currentColor;
+          font-size: 14px;
+          line-height: 1.6;
+        }
+        .symnor-contact-footer {
+          padding: 72px 4vw 28px;
+          background: #141414;
+          color: #f4f1ea;
+        }
+        .symnor-contact-footer-logo {
+          display: block;
+          width: min(100%, 1200px);
+          margin: 0 auto;
+        }
+        .symnor-contact-footer-logo svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+        .symnor-contact-footer-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          margin-top: 64px;
+          padding-top: 24px;
+          border-top: 1px solid #ffffff26;
+          color: #c8c3b9;
+          font-size: 14px;
+          line-height: 1.7;
+        }
+        .symnor-contact-footer nav {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px;
+        }
+        .symnor-contact-footer nav a:hover {
+          color: #f4f1ea;
+          text-decoration: underline;
+          text-underline-offset: 5px;
+        }
+        @media (max-width: 950px) {
+          .symnor-contact-layout {
+            grid-template-columns: 1fr;
+          }
+          .symnor-contact-introduction {
+            padding: 56px 24px;
+          }
+          .symnor-contact-introduction h1 {
+            font-size: 92px;
+          }
+          .symnor-contact-lead {
+            max-width: 620px;
+          }
+          .symnor-contact-form-section {
+            padding: 56px 24px;
+          }
+          .symnor-contact-form-section h2 {
+            font-size: 64px;
+          }
+          .symnor-contact-footer {
+            padding: 56px 24px 28px;
+          }
+          .symnor-contact-footer-row {
+            margin-top: 40px;
+          }
+        }
+        @media (max-width: 550px) {
+          .symnor-contact-field-row {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+          .symnor-contact-form-section h2 {
+            font-size: 56px;
+          }
+        }
+        @media (max-width: 380px) {
+          .symnor-contact-introduction, .symnor-contact-form-section, .symnor-contact-footer {
+            padding-right: 18px;
+            padding-left: 18px;
+          }
+          .symnor-contact-introduction h1 {
+            font-size: 80px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .symnor-contact-page *, .symnor-contact-page *::after {
+            transition: none !important;
+            animation: none !important;
+            scroll-behavior: auto !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
+
+
+

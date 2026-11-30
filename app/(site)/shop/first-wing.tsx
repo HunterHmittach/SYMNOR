@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 export type CollectionGroup = "upper" | "lower" | "accessories";
 export type CollectionFilter = "all" | CollectionGroup;
 export type GarmentShape = "hoodie" | "tee" | "trouser" | "chain" | "cap";
@@ -149,6 +151,21 @@ export const COLLECTION: CollectionPiece[] = [
   },
 ];
 
+function SymnorDrawingMark() {
+  return (
+    <g transform="translate(420 595) scale(.06)" aria-hidden="true" opacity=".6">
+      <g fill="#141414">
+        <path
+          fillRule="evenodd"
+          d="M0 247C81 221 180 180 245 146C306 114 349 70 378 0C398 88 434 146 494 179C559 215 653 228 760 234C668 258 591 285 531 320C461 360 413 412 388 474C353 414 310 370 247 332C175 289 91 262 0 247ZM49 245C126 219 197 187 252 158C308 128 351 87 375 42C395 110 430 158 488 191C541 221 612 235 699 239C634 257 574 280 522 310C459 346 413 390 387 442C355 392 308 352 254 319C191 282 119 256 49 245Z"
+        />
+        <path d="M217 164C263 137 308 110 349 109C396 107 441 132 444 173C448 215 417 244 365 253C339 258 313 258 283 264C261 268 252 278 253 296C254 322 285 340 329 341C398 344 471 331 554 293L560 300C483 341 399 360 329 358C277 357 238 333 237 296C236 268 251 254 278 247C302 241 335 242 363 236C406 228 431 205 428 174C425 142 392 124 349 124C307 125 265 147 217 170Z" />
+      </g>
+    </g>
+  );
+}
+
+
 export function GarmentDrawing({
   piece,
   className = "h-full w-full",
@@ -158,8 +175,9 @@ export function GarmentDrawing({
 }) {
   const background =
     piece.category === "accessories" ? "#cbc7be" : "#d7d3ca";
-  const gradientId = `cloth-${piece.index}`;
-  const shadowId = `shadow-${piece.index}`;
+  const drawingId = useId().replace(/:/g, "");
+  const gradientId = `cloth-${drawingId}`;
+  const shadowId = `shadow-${drawingId}`;
   const gradient = `url(#${gradientId})`;
   const shadow = `url(#${shadowId})`;
 
@@ -167,7 +185,7 @@ export function GarmentDrawing({
     <svg
       viewBox="0 0 500 650"
       role="img"
-      aria-label={`${piece.name}, ${piece.color}`}
+      aria-label={`${piece.name}, ${piece.color}. Collection design study.`}
       xmlns="http://www.w3.org/2000/svg"
       className={`block ${className} transition duration-700 [transition-timing-function:cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.035] group-hover:contrast-[1.05]`}
       style={{ background }}
@@ -233,9 +251,10 @@ export function GarmentDrawing({
         </g>
       )}
 
-      <text x="25" y="35" fill="#111" opacity=".45" fontSize="9" letterSpacing="2">
-        PA / {piece.index}
-      </text>
+      <SymnorDrawingMark />
     </svg>
   );
 }
+
+
+

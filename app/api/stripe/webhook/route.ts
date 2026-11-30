@@ -1,64 +1,128 @@
 import { NextResponse } from "next/server";
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import supabaseAdmin from "@/lib/supabase-admin";
+import { stripe } from "@/lib/stripe";
+import { confirmCheckout, ConfirmationError } from "@/lib/confirm-checkout";
 
 export const runtime = "nodejs";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2025-12-15.clover",
-});
+const MAX_BODY_BYTES = 1_048_576;
+
+function reply(body: Record<string, unknown>, status = 200) {
+  return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+function parseOrderId(value: string | undefined) {
+  const id = value && /^\d+$/.test(value) ? Number(value) : NaN;
+  return Number.isSafeInteger(id) && id > 0 ? id : null;
+}
+
+function logFailure(event: Stripe.Event, stage: string, code: string) {
+  // Keep customer information, tokens and provider error bodies out of logs.
+  console.error("SYMNOR webhook requires attention", { eventId: event.id, type: event.type, stage, code });
+}
+
+async function checkEmails(orderId: number) {
+  const { data, error } = await supabaseAdmin.from("symnor_order_emails")
+    .select("kind, status").eq("order_id", orderId);
+  if (error) throw error;
+  const jobs = (data || []) as { kind: string; status: string }[];
+  if (jobs.length !== 2 || !jobs.some((job) => job.kind === "customer") || !jobs.some((job) => job.kind === "admin")) {
+    throw new Error("Order email records are incomplete.");
+  }
+  return {
+    pending: jobs.some((job) => job.status !== "sent" && job.status !== "review"),
+    review: jobs.some((job) => job.status === "review"),
+  };
+}
 
 export async function POST(req: Request) {
-  const sig = req.headers.get("stripe-signature");
-  if (!sig) {
-    return NextResponse.json({ error: "Missing stripe-signature header" }, { status: 400 });
-  }
-
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const signature = req.headers.get("stripe-signature");
+  if (!signature) return reply({ error: "Missing webhook signature." }, 400);
+  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
   if (!secret) {
-    return NextResponse.json({ error: "Missing STRIPE_WEBHOOK_SECRET env var" }, { status: 500 });
+    console.error("SYMNOR webhook signing secret is not configured.");
+    return reply({ error: "Webhook temporarily unavailable." }, 503);
   }
-
-  // ✅ RAW body (niet req.text())
-  const buf = Buffer.from(await req.arrayBuffer());
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(buf, sig, secret.trim());
-  } catch (err: any) {
-    return NextResponse.json({ error: `Webhook signature failed: ${err.message}` }, { status: 400 });
+    const length = req.headers.get("content-length");
+    if (length && Number(length) > MAX_BODY_BYTES) return reply({ error: "Webhook payload is too large." }, 413);
+    // Verify the exact bytes Stripe sent, before parsing or trusting event data.
+    const raw = Buffer.from(await req.arrayBuffer());
+    if (raw.byteLength > MAX_BODY_BYTES) return reply({ error: "Webhook payload is too large." }, 413);
+    event = stripe.webhooks.constructEvent(raw, signature, secret);
+  } catch {
+    return reply({ error: "Invalid webhook signature or payload." }, 400);
   }
 
+  if (!event || typeof event !== "object" || typeof event.id !== "string" || !event.id || typeof event.type !== "string" || !event.type || !event.data?.object) return reply({ error: "Invalid webhook event." }, 400);
+
+  let stage = "event mapping";
   try {
-    if (event.type === "payment_intent.succeeded") {
-      const pi = event.data.object as Stripe.PaymentIntent;
+    let sessionId: string;
+    let orderId: number;
 
-      const orderIdRaw = pi.metadata?.order_id;
-      const orderId = orderIdRaw ? Number(orderIdRaw) : NaN;
-
-      if (!orderIdRaw || Number.isNaN(orderId)) {
-        // Geen order_id -> niks te updaten, maar wel 200 terug naar Stripe
-        return NextResponse.json({ received: true, note: "No order_id in metadata" }, { status: 200 });
+    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
+      const session = event.data.object;
+      const id = parseOrderId(session.metadata?.order_id);
+      // Other Checkout integrations can share the same Stripe account.
+      if (id === null) return reply({ received: true, ignored: true });
+      sessionId = session.id;
+      orderId = id;
+    } else if (event.type === "payment_intent.succeeded") {
+      const intent = event.data.object;
+      const id = parseOrderId(intent.metadata?.order_id);
+      if (id === null) return reply({ received: true, ignored: true });
+      stage = "Checkout session lookup";
+      const sessions = await stripe.checkout.sessions.list({ payment_intent: intent.id, limit: 2 });
+      const matches = sessions.data.filter((session) => {
+        const linkedIntent = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id;
+        return linkedIntent === intent.id && parseOrderId(session.metadata?.order_id) === id
+          && (!intent.metadata?.user_id || session.metadata?.user_id === intent.metadata.user_id);
+      });
+      // A PaymentIntent can arrive before its Checkout session is visible.
+      // Retry unresolved/ambiguous mappings rather than marking an order paid.
+      if (sessions.has_more || matches.length !== 1) {
+        logFailure(event, stage, "CHECKOUT_SESSION_UNRESOLVED");
+        return reply({ error: "Checkout session is not ready for confirmation." }, 503);
       }
+      sessionId = matches[0].id;
+      orderId = id;
+    } else return reply({ received: true, ignored: true });
 
-      const { error } = await supabaseAdmin
-        .from("orders")
-        .update({
-          status: "paid",
-          payment_intent_id: pi.id,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", orderId);
+    stage = "payment confirmation";
+    // The shared service retrieves current Stripe data and checks ownership,
+    // amount, currency, refunds and saved order state before recording payment.
+    const confirmation = await confirmCheckout(sessionId, orderId);
 
-      if (error) {
-        // Return 500 => Stripe zal retry’en
-        return NextResponse.json({ error: `Supabase update failed: ${error.message}` }, { status: 500 });
-      }
+    stage = "email completion";
+    const emails = await checkEmails(confirmation.order_id);
+    if (emails.pending) {
+      logFailure(event, stage, "EMAILS_PENDING");
+      // Payment is already recorded; retries only resume outstanding emails.
+      return reply({ error: "Order confirmed; email processing is still pending." }, 503);
     }
-
-    return NextResponse.json({ received: true }, { status: 200 });
-  } catch (e: any) {
-    // Ook hier 500 zodat Stripe retry doet
-    return NextResponse.json({ error: e?.message ?? "Webhook handler failed" }, { status: 500 });
+    if (emails.review) logFailure(event, stage, "EMAIL_REQUIRES_MANUAL_REVIEW");
+    return reply({ received: true, ...(emails.review ? { review_required: true } : {}) });
+  } catch (error) {
+    if (error instanceof ConfirmationError) {
+      if (error.code === "PAYMENT_PENDING" && event.type === "checkout.session.completed") {
+        // Delayed payment methods are completed by a later success event.
+        return reply({ received: true, awaiting_payment: true });
+      }
+      if (error.code === "PAYMENT_NOT_COMPLETED" && event.type === "checkout.session.completed") {
+        return reply({ received: true, payment_not_completed: true });
+      }
+      logFailure(event, stage, error.code);
+      return reply({ error: "Payment confirmation is pending or requires review." }, 503);
+    }
+    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "unknown";
+    logFailure(event, stage, code);
+    return reply({ error: "Webhook processing could not be completed. Please retry." }, 503);
   }
 }
+
+
+
