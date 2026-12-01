@@ -82,6 +82,11 @@ function loadMedia(force = false): Promise<CollectionMedia[]> {
   return request;
 }
 
+export function invalidateCollectionMediaCache() {
+  cachedMedia = null;
+  cachedAt = 0;
+}
+
 function safeImage(value: unknown): string | null {
   if (
     typeof value !== "string" ||
@@ -123,15 +128,18 @@ function inferShape(name: string): Shape | null {
 export default function ProductVisual({
   product,
   className = "",
+  useCatalogue = true,
 }: {
   product: VisualProduct;
   className?: string;
+  useCatalogue?: boolean;
 }) {
   const [media, setMedia] = useState<CollectionMedia[]>([]);
   const [failedImage, setFailedImage] = useState<string | null>(null);
   const instance = useId().replace(/:/g, "");
 
   useEffect(() => {
+    if (!useCatalogue) return;
     let active = true;
     function refresh(force = false) {
       void loadMedia(force).then((rows) => {
@@ -145,14 +153,14 @@ export default function ProductVisual({
       active = false;
       window.removeEventListener("focus", onFocus);
     };
-  }, []);
+  }, [useCatalogue]);
 
   const originalName = product.name || "";
   const normalName = originalName.trim().toLowerCase();
   const guessedSlug = normalName.replace(/\s+/g, "-");
-  const remote = media.find(
+  const remote = useCatalogue ? media.find(
     (row) => row.slug === product.slug || row.slug === guessedSlug || row.name?.trim().toLowerCase() === normalName
-  );
+  ) : undefined;
   const slug = remote?.slug || product.slug || guessedSlug;
   const palette = palettes[slug];
   const name = remote?.name || originalName || "Collection piece";
@@ -305,3 +313,4 @@ export default function ProductVisual({
     </svg>
   );
 }
+

@@ -1,4 +1,6 @@
-import { useId } from "react";
+"use client";
+
+import { useEffect, useState } from "react";
 import ProductVisual from "@/app/(site)/components/ProductVisual";
 
 export type CollectionGroup = "upper" | "lower" | "accessories";
@@ -6,6 +8,7 @@ export type CollectionFilter = "all" | CollectionGroup;
 export type GarmentShape = "hoodie" | "tee" | "trouser" | "chain" | "cap";
 
 export type CollectionPiece = {
+  image_url?: string | null;
   slug: string;
   index: string;
   name: string;
@@ -152,20 +155,46 @@ export const COLLECTION: CollectionPiece[] = [
   },
 ];
 
-function SymnorDrawingMark() {
-  return (
-    <g transform="translate(420 595) scale(.06)" aria-hidden="true" opacity=".6">
-      <g fill="#141414">
-        <path
-          fillRule="evenodd"
-          d="M0 247C81 221 180 180 245 146C306 114 349 70 378 0C398 88 434 146 494 179C559 215 653 228 760 234C668 258 591 285 531 320C461 360 413 412 388 474C353 414 310 370 247 332C175 289 91 262 0 247ZM49 245C126 219 197 187 252 158C308 128 351 87 375 42C395 110 430 158 488 191C541 221 612 235 699 239C634 257 574 280 522 310C459 346 413 390 387 442C355 392 308 352 254 319C191 282 119 256 49 245Z"
-        />
-        <path d="M217 164C263 137 308 110 349 109C396 107 441 132 444 173C448 215 417 244 365 253C339 258 313 258 283 264C261 268 252 278 253 296C254 322 285 340 329 341C398 344 471 331 554 293L560 300C483 341 399 360 329 358C277 357 238 333 237 296C236 268 251 254 278 247C302 241 335 242 363 236C406 228 431 205 428 174C425 142 392 124 349 124C307 125 265 147 217 170Z" />
-      </g>
-    </g>
-  );
+export function useFirstWingCollection(): CollectionPiece[] {
+  const [pieces, setPieces] = useState<CollectionPiece[]>(COLLECTION);
+  useEffect(() => {
+    let active = true;
+    let generation = 0;
+    let controller: AbortController | null = null;
+    async function refresh() {
+      const current = ++generation;
+      controller?.abort();
+      const abort = new AbortController(); controller = abort;
+      try {
+        const response = await fetch("/api/collection", { cache: "no-store", signal: abort.signal });
+        if (!response.ok) return;
+        const result: unknown = await response.json();
+        if (!active || abort.signal.aborted || current !== generation || !result || typeof result !== "object" || !("products" in result) || !Array.isArray(result.products)) return;
+        const rows: unknown[] = result.products;
+        const updated: CollectionPiece[] = [];
+        for (const original of COLLECTION) {
+          const candidate = rows.find((value) => !!value && typeof value === "object" && "slug" in value && value.slug === original.slug);
+          if (!candidate || typeof candidate !== "object") continue;
+          const row = candidate as Record<string, unknown>;
+          const text = (key: string) => typeof row[key] === "string" ? row[key] as string : "";
+          const shape = ["hoodie", "tee", "trouser", "chain", "cap"].includes(text("garment_shape")) ? text("garment_shape") as GarmentShape : original.shape;
+          const category = ["upper", "lower", "accessories"].includes(text("category")) ? text("category") as CollectionGroup : original.category;
+          updated.push({ ...original, name: text("name") || original.name, image_url: text("image_url") || null,
+            type: text("product_type") || original.type, category, shape, color: text("color"),
+            tone: /^#[a-f0-9]{6}$/i.test(text("tone")) ? text("tone") : original.tone,
+            accent: /^#[a-f0-9]{6}$/i.test(text("accent")) ? text("accent") : original.accent,
+            story: text("description"), material: text("material"), fit: text("fit"), detail: text("detail") });
+        }
+        setPieces(updated);
+      } catch { /* Keep the last readable collection when a request fails. */ }
+    }
+    void refresh();
+    const onFocus = () => { void refresh(); };
+    window.addEventListener("focus", onFocus);
+    return () => { active = false; ++generation; controller?.abort(); window.removeEventListener("focus", onFocus); };
+  }, []);
+  return pieces;
 }
-
 
 export function GarmentDrawing({
   piece,

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import supabase from "@/lib/supabase";
-import { COLLECTION, GarmentDrawing, type CollectionFilter } from "./first-wing";
+import { useFirstWingCollection, GarmentDrawing, type CollectionFilter } from "./first-wing";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -56,6 +56,7 @@ function SymnorWordmark() {
 
 
 export default function Shop() {
+  const collection = useFirstWingCollection();
   const [filter, setFilter] = useState<CollectionFilter>("all");
   const [accessOpen, setAccessOpen] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
@@ -66,8 +67,8 @@ export default function Shop() {
   const pendingRef = useRef(false);
 
   const visiblePieces = filter === "all"
-    ? COLLECTION
-    : COLLECTION.filter((piece) => piece.category === filter);
+    ? collection
+    : collection.filter((piece) => piece.category === filter);
 
   useEffect(() => {
     if (!accessOpen) return;
@@ -144,8 +145,8 @@ export default function Shop() {
         <div role="group" aria-label="Filter the collection" className="symnor-filter-list">
           {FILTERS.map((item) => {
             const count = item.value === "all"
-              ? COLLECTION.length
-              : COLLECTION.filter((piece) => piece.category === item.value).length;
+              ? collection.length
+              : collection.filter((piece) => piece.category === item.value).length;
             return (
               <button
                 key={item.value}
@@ -765,6 +766,7 @@ export default function Shop() {
     </div>
   );
 }
+
 
 
 

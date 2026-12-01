@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import supabase from "@/lib/supabase";
-import { COLLECTION, GarmentDrawing, type CollectionPiece } from "../first-wing";
+import { useFirstWingCollection, GarmentDrawing, type CollectionPiece } from "../first-wing";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -51,12 +51,13 @@ function SymnorWordmark() {
 
 
 export default function ProductPage() {
+  const collection = useFirstWingCollection();
   const params = useParams();
   const requestedSlug = Array.isArray(params.id)
     ? params.id[0]
     : String(params.id || "");
-  const currentIndex = COLLECTION.findIndex((piece) => piece.slug === requestedSlug);
-  const product = COLLECTION[currentIndex];
+  const currentIndex = collection.findIndex((piece) => piece.slug === requestedSlug);
+  const product = collection[currentIndex];
 
   if (!product) {
     return (
@@ -74,16 +75,17 @@ export default function ProductPage() {
     );
   }
 
-  const previous = COLLECTION[(currentIndex - 1 + COLLECTION.length) % COLLECTION.length];
-  const next = COLLECTION[(currentIndex + 1) % COLLECTION.length];
+  const previous = collection[(currentIndex - 1 + collection.length) % collection.length];
+  const next = collection[(currentIndex + 1) % collection.length];
 
-  return <ProductDetails key={product.slug} product={product} previous={previous} next={next} />;
+  return <ProductDetails key={product.slug} product={product} previous={previous} next={next} total={collection.length} />;
 }
 
-function ProductDetails({ product, previous, next }: {
+function ProductDetails({ product, previous, next, total }: {
   product: CollectionPiece;
   previous: CollectionPiece;
   next: CollectionPiece;
+  total: number;
 }) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [accessOpen, setAccessOpen] = useState(false);
@@ -160,7 +162,7 @@ function ProductDetails({ product, previous, next }: {
         </figure>
 
         <div className="symnor-product-copy">
-          <p className="symnor-product-label">The First Wing · {product.index} / {String(COLLECTION.length).padStart(2, "0")}</p>
+          <p className="symnor-product-label">The First Wing · {product.index} / {String(total).padStart(2, "0")}</p>
           <h1 id="symnor-product-title" className={displayFont.className}>{product.name}</h1>
           <p className="symnor-product-description">{product.story}</p>
 
@@ -781,6 +783,7 @@ function ProductDetails({ product, previous, next }: {
     </div>
   );
 }
+
 
 
 

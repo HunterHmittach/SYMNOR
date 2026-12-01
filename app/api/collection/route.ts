@@ -22,7 +22,7 @@ export async function GET() {
     const { data, error } = await supabaseAdmin
       .from("products")
       .select(
-        "slug,name,image_url,garment_shape,color,tone,accent"
+        "slug,name,image_url,garment_shape,color,tone,accent,category,product_type,description,material,fit,detail,collection_index"
       )
       .eq("collection_name", "The First Wing")
       .in("slug", slugs);

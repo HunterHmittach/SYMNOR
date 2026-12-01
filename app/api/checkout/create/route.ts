@@ -7,7 +7,7 @@ import { stripe } from "@/lib/stripe";
 export const runtime = "nodejs";
 
 type CartLine = { id: number; size: string | null; quantity: number; quoted: number | null };
-type Product = { id: number; name: string; price: number | string | null; image_url: string | null };
+type Product = { checkout_enabled: boolean; id: number; name: string; price: number | string | null; image_url: string | null };
 type SnapshotItem = { product_id: number; name: string; size: string | null; quantity: number; unit_amount: number; image: string | null };
 type Snapshot = { email: string; origin: string; items: SnapshotItem[]; total_cents: number };
 type Attempt = { user_id: string; request_key: string; cart_hash: string; order_id: number; snapshot: Snapshot; stripe_session_id: string | null; created_at: string };
@@ -125,6 +125,14 @@ export async function POST(req: Request) {
     const origin = checkoutOrigin(req);
     const cartHash = createHash("sha256").update(JSON.stringify({ lines, origin })).digest("hex");
 
+    stage = "product availability";
+    const { data: available, error: availabilityError } = await supabaseAdmin.from("products").select("id, name, price, image_url, checkout_enabled").in("id", [...new Set(lines.map((line) => line.id))]);
+    if (availabilityError) databaseError(availabilityError);
+    const products = new Map(((available || []) as Product[]).map((product) => [Number(product.id), product]));
+    if (lines.some((line) => products.get(line.id)?.checkout_enabled !== true)) {
+      throw new CheckoutError(409, "PRODUCT_UNAVAILABLE", "A piece in your bag is not available for purchase yet. Please review your bag.");
+    }
+
     stage = "saved checkout lookup";
     const { data: existing, error: lookupError } = await supabaseAdmin.from(ATTEMPTS).select("*").eq("user_id", user.id).eq("request_key", requestKey).maybeSingle();
     if (lookupError) databaseError(lookupError);
@@ -132,10 +140,6 @@ export async function POST(req: Request) {
 
     if (existing) attempt = readAttempt(existing);
     else {
-      stage = "product lookup";
-      const { data, error } = await supabaseAdmin.from("products").select("id, name, price, image_url").in("id", [...new Set(lines.map((line) => line.id))]);
-      if (error) databaseError(error);
-      const products = new Map(((data || []) as Product[]).map((product) => [Number(product.id), product]));
       const items: SnapshotItem[] = lines.map((line) => {
         const product = products.get(line.id);
         if (!product) throw new CheckoutError(409, "PRODUCT_UNAVAILABLE", "A product is no longer available. Please review your bag.");
@@ -207,6 +211,7 @@ export async function POST(req: Request) {
     return reply({ error: "We could not prepare your checkout. Please try again or contact SYMNOR.", code: "CHECKOUT_FAILED" }, 500);
   }
 }
+
 
 
 
