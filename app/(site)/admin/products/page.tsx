@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import supabase from "@/lib/supabase";
+import ProductVisual from "@/app/(site)/components/ProductVisual";
 
 type Product = { id: string; name: string; description: string | null; image_url: string | null; price: number | null; category: string | null };
 type Filters = { q: string; category: string; check: string; sort: string; size: number; page: number };
@@ -25,9 +26,11 @@ function safeImage(value: string | null) {
   try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : null; } catch { return null; }
 }
 function ProductImage({ product }: { product: Product }) {
-  const [failed, setFailed] = useState(false);
-  const url = safeImage(product.image_url);
-  return <div className="product-image">{url && !failed ? <img src={url} alt={product.name} loading="lazy" width="64" height="80" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : <span aria-label={product.image_url ? "Image unavailable" : "No main image"}><Icon name="products" size={24} /></span>}</div>;
+  return (
+    <div className="product-image">
+      <ProductVisual product={product} />
+    </div>
+  );
 }
 function validCatalogue(value: Catalogue): boolean {
   return !!value && ["owner", "operations"].includes(value.role) && Array.isArray(value.products) && value.products.length <= 50
