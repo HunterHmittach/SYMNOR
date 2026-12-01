@@ -1,45 +1,13 @@
-import { NextResponse } from "next/server";
-import supabase from "@/lib/supabase";
-
-const ALLOWED_STATUSES = ["pending", "paid", "shipped", "fulfilled", "cancelled"];
-
+import supabaseAdmin from "@/lib/supabase-admin";
+import { failure,FulfilmentError,orderId,readBody,reply,requestKey,requireOwner } from "@/lib/admin-fulfilment";
+export const runtime='nodejs';
+export const dynamic='force-dynamic';
 export async function POST(req: Request) {
-  try {
-    const { orderId, status } = await req.json();
-
-    if (!orderId || !status) {
-      return NextResponse.json(
-        { error: "Missing orderId or status" },
-        { status: 400 }
-      );
-    }
-
-    if (!ALLOWED_STATUSES.includes(status)) {
-      return NextResponse.json(
-        { error: "Invalid status" },
-        { status: 400 }
-      );
-    }
-
-    const { error } = await supabase
-      .from("orders")
-      .update({ status })
-      .eq("id", Number(orderId));
-
-    if (error) {
-      return NextResponse.json(
-        { error: error.message },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Order status update error:", error);
-
-    return NextResponse.json(
-      { error: "Status update failed" },
-      { status: 500 }
-    );
-  }
+ try {
+  const actor = await requireOwner(req), body = await readBody(req), id = orderId(body.orderId);
+  if (!['processing','fulfilled'].includes(String(body.status)) || typeof body.expectedStatus!=='string') throw new FulfilmentError(400,'INVALID_STATUS','Choose a supported fulfilment state. Payment, cancellation and refund states cannot be set here.');
+  const {data,error} = await supabaseAdmin.rpc('symnor_fulfilment_change',{p_actor:actor,p_order_id:id,p_key:requestKey(req),p_request:{kind:'status',expected_status:body.expectedStatus,status:body.status}});
+  if(error) throw error;
+  return reply({success:true,result:data,message:body.status==='processing'?'Order marked as processing.':'Order marked as fulfilled.'});
+ } catch(error) { return failure(error); }
 }

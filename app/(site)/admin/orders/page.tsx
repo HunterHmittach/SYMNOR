@@ -3,11 +3,12 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import supabase from "@/lib/supabase";
+import FulfilmentControls from "./components/FulfilmentControls";
 
 type Order = { id: string; email: string | null; total: number | null; status: string; created_at: string | null; tracking_code: string | null; shipping_carrier: string | null };
 type Filters = { q: string; status: string; period: string; size: number };
 type OrderList = { role: 'owner' | 'operations'; viewer_email: string; generated_at: string; page: number; pages: number; page_size: number; total: number; query: string; status: string; period: string; summary: {to_fulfil:number;shipped:number;pending:number}; orders: Order[] };
-type OrderDetail = { role: 'owner' | 'operations'; generated_at: string; order: Order; items: {id:string;name:string;product_id:string|null;size:string|null;quantity:number|null;unit_price:number|null;line_total:number|null}[] };
+type OrderDetail = { can_manage?:boolean; shipment?:{version:number;notification_requested:boolean;mail_status:string;sent_at:string|null}|null; role: 'owner' | 'operations'; generated_at: string; order: Order; items: {id:string;name:string;product_id:string|null;size:string|null;quantity:number|null;unit_price:number|null;line_total:number|null}[] };
 const defaults: Filters = { q: '', status: 'all', period: 'all', size: 25 };
 const statusOptions = ['all','to_fulfil','pending','paid','processing','shipped','fulfilled','delivered','completed','cancelled','refunded','failed'];
 const money = (value: number | string | null | undefined) => value === null || value === undefined ? 'Unavailable' : new Intl.NumberFormat('en-GB',{style:'currency',currency:'EUR'}).format(Number(value));
@@ -101,6 +102,8 @@ export default function AdminOrdersPage() {
   const [detailError, setDetailError] = useState('');
   const [detailLoading, setDetailLoading] = useState(false);
   const [revision, setRevision] = useState(0);
+  const [actionNotice,setActionNotice] = useState('');
+  const initialOrderHandled = useRef(false);
   const listGeneration = useRef(0);
   const listController = useRef<AbortController | null>(null);
   const detailGeneration = useRef(0);
@@ -111,7 +114,7 @@ export default function AdminOrdersPage() {
 
   function closeDetails(restoreFocus = true) {
     ++detailGeneration.current; detailController.current?.abort();
-    setSelectedId(null); setDetail(null); setDetailError(''); setDetailLoading(false);
+    setActionNotice(''); setSelectedId(null); setDetail(null); setDetailError(''); setDetailLoading(false);
     if (restoreFocus && opener.current?.isConnected) opener.current.focus();
   }
   function deny(mode: 'signin'|'denied') {
@@ -156,6 +159,7 @@ export default function AdminOrdersPage() {
   useEffect(() => { if (selectedId && !detailLoading && (detail || detailError)) detailHeading.current?.focus(); }, [selectedId,detailLoading,detail,detailError]);
 
   async function openDetails(id: string, button?: HTMLButtonElement) {
+    if (id !== selectedId) setActionNotice('');
     if (button) opener.current = button;
     const generation = ++detailGeneration.current;
     detailController.current?.abort(); const abort = new AbortController(); detailController.current = abort;
@@ -175,6 +179,13 @@ export default function AdminOrdersPage() {
     } catch (caught) { if (!abort.signal.aborted && generation === detailGeneration.current) setDetailError(caught instanceof Error ? caught.message : 'This order could not be opened.'); }
     finally { if (!abort.signal.aborted && generation === detailGeneration.current) setDetailLoading(false); }
   }
+  useEffect(() => {
+    if (access !== 'allowed' || !data || initialOrderHandled.current) return;
+    initialOrderHandled.current=true;
+    const id=new URLSearchParams(window.location.search).get('order');
+    if (id && /^[1-9]\d{0,18}$/.test(id)) void openDetails(id);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[access,data]);
   function applyFilters(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); closeDetails(false); setFilters({...draft,q:draft.q.trim(),page:1});
   }
@@ -205,13 +216,14 @@ export default function AdminOrdersPage() {
             <div className="metrics"><Metric title="Matching orders" value={number(data.total)} note="Across all results, not just this page" /><Metric title="To fulfil" value={number(data.summary.to_fulfil)} note="Paid or processing matches" /><Metric title="Shipped & fulfilled" value={number(data.summary.shipped)} note="Shipped, fulfilled or completed matches" /><Metric title="Pending payments" value={number(data.summary.pending)} note="Matching orders awaiting payment" /></div>
             {selectedId && <section className="panel order-detail" aria-labelledby="symnor-order-detail-heading" aria-busy={detailLoading}>
               <div className="panel-heading"><div><p className="eyebrow">Order details</p><h2 id="symnor-order-detail-heading" ref={detailHeading} tabIndex={-1}>Order #{selectedId}</h2></div><button className="button" type="button" onClick={()=>closeDetails()}>Close details</button></div>
+              {actionNotice && <p className="notice action-notice" role="status">{actionNotice}</p>}
               {detailLoading && <div className="loading-state compact" role="status"><span className="loading-ring" />Loading order details…</div>}
               {detailError && <div className="detail-message notice error" role="alert"><p>{detailError}</p><button className="text-button" type="button" onClick={()=>void openDetails(selectedId)}>Retry</button></div>}
               {detail && <>
                 <div className="detail-facts"><div><span>Customer</span><strong>{detail.order.email || 'Email unavailable'}</strong></div><div><span>Placed</span><strong>{date(detail.order.created_at,true)}</strong></div><div><span>Recorded status</span><Status value={detail.order.status} /></div><div><span>Recorded total</span><strong>{money(detail.order.total)}</strong></div></div>
                 <div className="shipping-facts"><div><span>Shipping carrier</span><p>{detail.order.shipping_carrier || 'Not recorded'}</p></div><div><span>Tracking code</span><p>{detail.order.tracking_code || 'Not recorded'}</p></div></div>
                 {detail.items.length ? <div className="table-scroll"><table><caption className="sr-only">Items recorded for order {detail.order.id}</caption><thead><tr><th>Piece</th><th>Size</th><th className="numeric">Quantity</th><th className="numeric">Unit price</th><th className="numeric">Line total</th></tr></thead><tbody>{detail.items.map(item=><tr key={item.id}><td><strong className="piece-name">{item.name}</strong>{item.product_id && <small>Product #{item.product_id}</small>}</td><td>{item.size || 'Not recorded'}</td><td className="numeric">{item.quantity ?? 'Unavailable'}</td><td className="numeric">{money(item.unit_price)}</td><td className="numeric">{money(item.line_total)}</td></tr>)}</tbody></table></div> : <Empty title="No items recorded for this order.">The stored order total is shown above.</Empty>}
-                <p className="section-note">Read-only order details. Payment and fulfilment states are shown as recorded. Changing status and tracking will be connected in the next update.</p>
+                <FulfilmentControls detail={detail} onAccessLost={deny} onUpdated={message=>{setActionNotice(message);void openDetails(detail.order.id);setRevision(value=>value+1);}} />
               </>}
             </section>}
             <section className="panel order-register" aria-busy={loading}>
