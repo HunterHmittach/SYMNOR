@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import supabase from "@/lib/supabase";
+import { passwordProblem } from "@/lib/symnor-auth-flow";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"], weight: ["400", "500"],
@@ -105,6 +106,11 @@ export default function LoginPage() {
       return;
     }
 
+    if (mode === "signup") {
+      const problem = passwordProblem(password, password);
+      if (problem) { setError(problem); return; }
+    }
+
     pendingRef.current = true;
     setLoading(true);
     setError("");
@@ -172,13 +178,14 @@ export default function LoginPage() {
                   <label htmlFor="symnor-login-password">Password</label>
                   <button type="button" aria-controls="symnor-login-password" aria-pressed={showPassword} disabled={loading} onClick={() => setShowPassword((current) => !current)}>{showPassword ? "Hide password" : "Show password"}</button>
                 </div>
-                <input id="symnor-login-password" name="password" type={showPassword ? "text" : "password"} autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "signup" ? 6 : undefined} value={password} disabled={loading} onChange={(event) => setPassword(event.target.value)} aria-describedby={mode === "signup" ? "symnor-password-hint" : undefined} />
-                {mode === "signup" && <p id="symnor-password-hint" className="sa-hint">Use at least 6 characters.</p>}
+                <input id="symnor-login-password" name="password" type={showPassword ? "text" : "password"} autoComplete={mode === "login" ? "current-password" : "new-password"} required minLength={mode === "signup" ? 12 : undefined} maxLength={mode === "signup" ? 64 : undefined} value={password} disabled={loading} onChange={(event) => setPassword(event.target.value)} aria-describedby={mode === "signup" ? "symnor-password-hint" : undefined} />
+                {mode === "signup" && <p id="symnor-password-hint" className="sa-hint">Use 12–64 characters. Choose a unique password.</p>}
               </div>
               {error && <p role="alert" className="sa-alert">{error}</p>}
               {message && <p role="status" className="sa-notice">{message}</p>}
               <button type="submit" className="sa-button" disabled={loading}>{loading ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}</button>
             </form>
+            <div className="sa-account-help"><Link className="sa-link" href="/auth/forgot">Forgot password?</Link><Link className="sa-help" href="/auth/forgot?purpose=confirm">Resend confirmation email</Link></div>
             <div className="sa-form-bottom"><Link className="sa-link" href="/shop">Explore the collection</Link><Link className="sa-help" href="/contact">Need help?</Link></div>
           </div>
         </section>
@@ -235,6 +242,7 @@ export default function LoginPage() {
         .sa-password-label button { min-height: 32px; padding: 0; border: 0; background: transparent; color: #6b675f; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
         .sa-hint { font-size: 13px; color: #6b675f; }
         .sa-notice { padding: 16px 18px; background: #213b400c; border-left: 2px solid #213b40; font-size: 14px; }
+        .sa-account-help { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 24px; font-size: 14px; align-items: center; }
         .sa-form-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 28px; font-size: 13px; flex-wrap: wrap; }
         .sa-help { color: #6b675f !important; }
         @media (max-width: 900px) { .sa-login { grid-template-columns: 1fr; } .sa-introduction { min-height: 0; padding: 42px 24px; } .sa-introduction .sa-title { font-size: clamp(64px, 10vw, 96px); margin-top: 28px; } .sa-login-symbol { width: 170px; position: absolute; right: 20px; bottom: 25px; margin: 0; opacity: .22; } .sa-intro-copy, .sa-origin { position: relative; z-index: 1; } .sa-origin { margin-top: 30px !important; } .sa-form-section { padding: 48px 24px 64px; } }
@@ -242,6 +250,7 @@ export default function LoginPage() {
     </div>
   );
 }
+
 
 
 
