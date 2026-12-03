@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { Resend } from "resend";
 import supabaseAdmin from "@/lib/supabase-admin";
+import { SUPPORT_EMAIL } from "@/lib/symnor-email";
 
 export class FulfilmentError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message); }
@@ -68,7 +69,7 @@ type MailPayload = {from:string;to:string;subject:string;html:string;replyTo:str
 function escape(value: string) { return value.replace(/[&<>"']/g, character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]!)); }
 export function shippingPayload(id: string, shipment: Shipment, from: string): MailPayload {
   const code = escape(shipment.tracking_code), carrier = escape(shipment.carrier);
-  return {from,to:shipment.email || '',replyTo:'symnorofficial@gmail.com',subject:`Your SYMNOR order #${id} has shipped`,html:`<div style="font-family:Arial,Helvetica,sans-serif;background:#f4f1ea;color:#17231f;padding:32px"><div style="max-width:620px;margin:auto;background:#fffef8;padding:32px;border:1px solid #dedfd6"><p style="letter-spacing:5px;font-size:13px">SYMNOR</p><h1 style="font:normal 36px Georgia,serif">Your order is on its way.</h1><p>Your SYMNOR order has been marked as shipped.</p><div style="background:#eef0e5;padding:20px;line-height:1.9"><p><strong>Order:</strong> #${escape(id)}</p><p><strong>Carrier:</strong> ${carrier}</p><p><strong>Tracking code:</strong> ${code}</p></div><p style="line-height:1.7">Use the tracking code on your carrier’s official website. Tracking updates may take time to appear.</p><p>Questions? Reply to this email.</p><p style="font-family:Georgia,serif;font-style:italic">A symphony of light.</p><p style="font-size:12px">Tangier / Amsterdam · SYMNOR</p></div></div>`};
+  return {from,to:shipment.email || '',replyTo:SUPPORT_EMAIL,subject:`Your SYMNOR order #${id} has shipped`,html:`<div style="font-family:Arial,Helvetica,sans-serif;background:#f4f1ea;color:#17231f;padding:32px"><div style="max-width:620px;margin:auto;background:#fffef8;padding:32px;border:1px solid #dedfd6"><p style="letter-spacing:5px;font-size:13px">SYMNOR</p><h1 style="font:normal 36px Georgia,serif">Your order is on its way.</h1><p>Your SYMNOR order has been marked as shipped.</p><div style="background:#eef0e5;padding:20px;line-height:1.9"><p><strong>Order:</strong> #${escape(id)}</p><p><strong>Carrier:</strong> ${carrier}</p><p><strong>Tracking code:</strong> ${code}</p></div><p style="line-height:1.7">Use the tracking code on your carrier’s official website. Tracking updates may take time to appear.</p><p>Questions? Reply to this email.</p><p style="font-family:Georgia,serif;font-style:italic">A symphony of light.</p><p style="font-size:12px">Tangier / Amsterdam · SYMNOR</p></div></div>`};
 }
 async function currentMail(id: string): Promise<MailState> {
   const {data,error} = await supabaseAdmin.from('symnor_shipments').select('mail_status').eq('order_id',id).maybeSingle();
@@ -107,3 +108,4 @@ export function deliveryMessage(state: MailState, reason?: string) {
   if (reason==='email_not_configured') return 'Shipment saved. Email is pending: configure RESEND_API_KEY and a verified SHIPPING_FROM_EMAIL in Vercel, then retry the notification.';
   return 'Shipment saved. The email is not confirmed as sent. Retry the pending notification from this order.';
 }
+

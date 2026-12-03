@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { SUPPORT_EMAIL } from "@/lib/symnor-email";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -11,7 +12,7 @@ const displayFont = Cormorant_Garamond({
   display: "swap",
 });
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
-const CONTACT_EMAIL = "symnorofficial@gmail.com";
+const CONTACT_EMAIL = SUPPORT_EMAIL;
 const TOPICS = [
   { value: "General", title: "General enquiries", description: "Questions about SYMNOR and The First Wing." },
   { value: "Orders", title: "Orders & care", description: "Help with an order, delivery, return or garment care." },
@@ -569,6 +570,7 @@ export default function ContactPage() {
     </div>
   );
 }
+
 
 
 

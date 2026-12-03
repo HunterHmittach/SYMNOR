@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { SUPPORT_EMAIL, SUPPORT_SENDER } from "@/lib/symnor-email";
 
 const TOPICS = new Set(["General", "Orders", "Press & partnerships"]);
 
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
   if (!apiKey) {
     console.error("SYMNOR contact form is missing RESEND_API_KEY.");
     return NextResponse.json(
-      { success: false, error: "The contact form is temporarily unavailable. Please email symnorofficial@gmail.com." },
+      { success: false, error: `The contact form is temporarily unavailable. Please email ${SUPPORT_EMAIL}.` },
       { status: 503 },
     );
   }
@@ -75,8 +76,8 @@ export async function POST(req: Request) {
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send(
       {
-        from: process.env.CONTACT_FROM_EMAIL?.trim() || "SYMNOR <onboarding@resend.dev>",
-        to: process.env.CONTACT_TO_EMAIL?.trim() || "symnorofficial@gmail.com",
+        from: SUPPORT_SENDER,
+        to: SUPPORT_EMAIL,
         replyTo: email,
         subject: `SYMNOR — ${topic}`,
         text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
@@ -87,7 +88,7 @@ export async function POST(req: Request) {
     if (error || !data?.id) {
       console.error("SYMNOR contact email was rejected.", error?.name);
       return NextResponse.json(
-        { success: false, error: "Your message could not be submitted. Please try again or email symnorofficial@gmail.com." },
+        { success: false, error: `Your message could not be submitted. Please try again or email ${SUPPORT_EMAIL}.` },
         { status: 502 },
       );
     }
@@ -96,11 +97,12 @@ export async function POST(req: Request) {
   } catch {
     console.error("SYMNOR contact email request failed.");
     return NextResponse.json(
-      { success: false, error: "We could not confirm your submission. Please try again or email symnorofficial@gmail.com." },
+      { success: false, error: `We could not confirm your submission. Please try again or email ${SUPPORT_EMAIL}.` },
       { status: 502 },
     );
   }
 }
+
 
 
 
