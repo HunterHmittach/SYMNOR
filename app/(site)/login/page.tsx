@@ -13,9 +13,6 @@ const displayFont = Cormorant_Garamond({
 });
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
 
-// This selects the landing page. Admin permissions must be enforced separately.
-const ADMIN_EMAILS = ["hunterhmittach@gmail.com", "m.hmittach@gmail.com"];
-
 function SymnorSymbol() {
   return (
     <svg viewBox="-24 -24 808 522" aria-hidden="true" focusable="false">
@@ -128,8 +125,9 @@ export default function LoginPage() {
       }
 
       if (data.session?.user) {
-        const authenticatedEmail = (data.session.user.email || "").toLowerCase();
-        router.replace(ADMIN_EMAILS.includes(authenticatedEmail) ? "/admin" : "/account");
+        setPassword("");
+        setShowPassword(false);
+        router.replace("/account/entry");
         return;
       }
 
@@ -250,6 +248,7 @@ export default function LoginPage() {
     </div>
   );
 }
+
 
 
 

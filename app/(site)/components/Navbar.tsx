@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import supabase from "@/lib/supabase";
+import { useAuth } from "@/app/auth-provider";
 
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
 const displayFont = Cormorant_Garamond({
@@ -64,6 +65,8 @@ function SymnorWordmark() {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { user, loading: authLoading } = useAuth();
+  const accountHref = !authLoading && !user ? "/login" : "/account/entry";
   const [menuOpen, setMenuOpen] = useState(false);
   const [accessOpen, setAccessOpen] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
@@ -77,6 +80,7 @@ export default function Navbar() {
   const collectionActive = pathname.startsWith("/shop");
   const storyActive = pathname.startsWith("/about");
   const contactActive = pathname.startsWith("/contact");
+  const accountActive = /^\/(account|login|auth|admin)(\/|$)/.test(pathname);
 
   useEffect(() => {
     if (!menuOpen && !accessOpen) return;
@@ -175,9 +179,12 @@ export default function Navbar() {
 
         <nav aria-label="Secondary" className="symnor-nav-secondary">
           <Link href="/shop">The First Wing</Link>
+          <Link href={accountHref} prefetch={false} aria-current={accountActive ? "page" : undefined}>Account</Link>
           <button type="button" className="symnor-access-button" onClick={openAccess} aria-haspopup="dialog">Private access</button>
         </nav>
 
+        <div className="symnor-mobile-actions">
+        <Link href={accountHref} prefetch={false} className="symnor-mobile-account" aria-current={accountActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Account</Link>
         <button
           ref={menuButtonRef}
           type="button"
@@ -187,12 +194,13 @@ export default function Navbar() {
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           onClick={() => setMenuOpen((current) => !current)}
         >
-          {menuOpen ? "Close" : "Menu"}
+          <span className="symnor-menu-label">{menuOpen ? "Close" : "Menu"}</span>
           <span className={`symnor-menu-icon ${menuOpen ? "is-open" : ""}`} aria-hidden="true">
             <span />
             <span />
           </span>
         </button>
+        </div>
       </header>
 
       {menuOpen && (
@@ -202,6 +210,7 @@ export default function Navbar() {
             <Link href="/shop" aria-current={collectionActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Collection</Link>
             <Link href="/about" aria-current={storyActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Story</Link>
             <Link href="/contact" aria-current={contactActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Contact</Link>
+            <Link href={accountHref} prefetch={false} aria-current={accountActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Account</Link>
             <button type="button" className="symnor-mobile-access" onClick={openAccess} aria-haspopup="dialog">Request private access</button>
           </nav>
         </>
@@ -324,6 +333,7 @@ export default function Navbar() {
         }
         .symnor-nav-primary a:hover::after,
         .symnor-nav-primary a[aria-current="page"]::after,
+        .symnor-nav-secondary a[aria-current="page"]::after,
         .symnor-nav-secondary a:hover::after {
           transform: scaleX(1);
         }
@@ -360,6 +370,9 @@ export default function Navbar() {
           background: #141414;
           color: #f4f1ea;
         }
+        .symnor-mobile-actions { display: none; align-items: center; gap: 18px; }
+        .symnor-mobile-account { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+        .symnor-mobile-account[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
         .symnor-menu-button {
           display: none;
           align-items: center;
@@ -581,16 +594,25 @@ export default function Navbar() {
           .symnor-menu-button {
             display: inline-flex;
           }
+          .symnor-mobile-actions { display: flex; }
+        }
+        @media (max-width: 600px) {
+          .symnor-nav-symbol { width: 36px; }
+          .symnor-nav-wordmark { width: 124px; }
+          .symnor-nav-brand { gap: 10px; }
+          .symnor-mobile-actions { gap: 10px; }
+          .symnor-menu-label { display: none; }
+          .symnor-menu-button { min-width: 44px; justify-content: center; padding: 8px; }
         }
         @media (max-width: 400px) {
           .symnor-nav-header {
             padding: 0 18px;
           }
           .symnor-nav-symbol {
-            width: 36px;
+            width: 28px;
           }
           .symnor-nav-wordmark {
-            width: 124px;
+            width: 100px;
           }
           .symnor-nav-brand {
             gap: 10px;
@@ -611,6 +633,7 @@ export default function Navbar() {
     </div>
   );
 }
+
 
 
 
