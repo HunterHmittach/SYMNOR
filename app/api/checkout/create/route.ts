@@ -94,12 +94,16 @@ function readAttempt(value: unknown): Attempt {
   return { ...attempt, order_id: Number(attempt.order_id) };
 }
 
-function verifySession(session: Stripe.Checkout.Session, attempt: Attempt) {
+function verifySession(session: Stripe.Checkout.Session, attempt: Attempt, ownerTest = false) {
   if (session.metadata?.order_id !== String(attempt.order_id) || session.metadata?.user_id !== attempt.user_id
     || session.amount_total !== attempt.snapshot.total_cents || session.currency !== "eur") throw new Error("Checkout session does not match the saved order.");
   if (session.status === "complete") throw new CheckoutError(409, "CHECKOUT_COMPLETE", "This checkout has already completed. Please view your orders.");
   if (session.status !== "open" || session.expires_at <= Math.floor(Date.now() / 1000)) throw new CheckoutError(409, "RESTART_REQUIRED", "This checkout has expired. Reload checkout to start again.");
-  if (!session.client_secret) throw new Error("Checkout session has no client secret.");
+  if (ownerTest) {
+    if (session.livemode !== false || !session.url) throw new Error("Invalid Sandbox session.");
+    const destination = new URL(session.url);
+    if (destination.protocol !== "https:" || destination.hostname !== "checkout.stripe.com" || destination.username || destination.password) throw new Error("Invalid Sandbox destination.");
+  } else if (!session.client_secret) throw new Error("Checkout session has no client secret.");
 }
 
 export async function POST(req: Request) {
@@ -111,6 +115,12 @@ export async function POST(req: Request) {
     if (authError || !authData.user?.email) throw new CheckoutError(401, "SIGN_IN_REQUIRED", "Please sign in again before checkout.");
     const user = authData.user;
     const email = user.email!;
+    const ownerTest = req.headers.get("x-symnor-owner-test") === "1";
+    if (ownerTest) {
+      if (!process.env.STRIPE_SECRET_KEY?.trim().startsWith("sk_test_")) throw new CheckoutError(403, "TEST_DISABLED", "Sandbox testing is unavailable.");
+      const { data: role, error: roleError } = await supabaseAdmin.rpc("symnor_staff_role", { p_actor: user.id });
+      if (roleError || role !== "owner") throw new CheckoutError(403, "OWNER_REQUIRED", "Only an active Owner can start this test.");
+    }
     const requestKey = req.headers.get("idempotency-key") || "";
     if (!/^[A-Za-z0-9_-]{16,128}$/.test(requestKey)) throw new CheckoutError(400, "INVALID_REQUEST_KEY", "Reload checkout to start a new payment attempt.");
 
@@ -122,13 +132,20 @@ export async function POST(req: Request) {
     let body: unknown;
     try { body = JSON.parse(text); } catch { throw new CheckoutError(400, "INVALID_JSON", "The checkout request could not be read."); }
     const lines = parseLines(body);
+    if (ownerTest && (lines.length !== 1 || lines[0].id !== 69 || lines[0].quantity !== 1 || lines[0].size !== null || lines[0].quoted !== 100)) throw new CheckoutError(400, "INVALID_TEST", "Use the fixed one-euro test selection.");
     const origin = checkoutOrigin(req);
-    const cartHash = createHash("sha256").update(JSON.stringify({ lines, origin })).digest("hex");
+    const cartHash = createHash("sha256").update(JSON.stringify({ lines, origin, ...(ownerTest ? { ownerTest: true } : {}) })).digest("hex");
 
     stage = "product availability";
     const { data: available, error: availabilityError } = await supabaseAdmin.from("products").select("id, name, price, image_url, checkout_enabled").in("id", [...new Set(lines.map((line) => line.id))]);
     if (availabilityError) databaseError(availabilityError);
     const products = new Map(((available || []) as Product[]).map((product) => [Number(product.id), product]));
+    if (ownerTest) {
+      const testProduct = products.get(69);
+      if (!testProduct) throw new CheckoutError(409, "PRODUCT_UNAVAILABLE", "The test reference product was not found.");
+      // A request-local snapshot only. Never update the catalogue or sales flag.
+      products.set(69, { ...testProduct, name: "[TEST] First Wing Cap", price: 1, checkout_enabled: true });
+    }
     if (lines.some((line) => products.get(line.id)?.checkout_enabled !== true)) {
       throw new CheckoutError(409, "PRODUCT_UNAVAILABLE", "A piece in your bag is not available for purchase yet. Please review your bag.");
     }
@@ -180,16 +197,22 @@ export async function POST(req: Request) {
       const metadata = { order_id: String(attempt.order_id), user_id: user.id, customer_email: attempt.snapshot.email };
       const stripeKey = createHash("sha256").update(`${user.id}:${requestKey}:${cartHash}`).digest("hex");
       session = await stripe.checkout.sessions.create({
-        ui_mode: "embedded", mode: "payment", locale: "en", customer_email: attempt.snapshot.email,
+        ui_mode: ownerTest ? "hosted" : "embedded", mode: "payment", locale: "en", customer_email: attempt.snapshot.email,
         client_reference_id: String(attempt.order_id),
         line_items: attempt.snapshot.items.map((item) => ({
           price_data: { currency: "eur", unit_amount: item.unit_amount, product_data: { name: item.size ? `${item.name} - Size ${item.size}` : item.name, ...(item.image ? { images: [item.image] } : {}) } }, quantity: item.quantity,
         })),
-        metadata, payment_intent_data: { metadata }, redirect_on_completion: "if_required",
-        return_url: `${attempt.snapshot.origin}/checkout/success?order=${attempt.order_id}&session_id={CHECKOUT_SESSION_ID}`,
+        metadata, payment_intent_data: { metadata },
+        ...(ownerTest ? {
+          success_url: `${attempt.snapshot.origin}/checkout/success?order=${attempt.order_id}&session_id={CHECKOUT_SESSION_ID}`,
+          cancel_url: `${attempt.snapshot.origin}/admin/checkout-test`,
+        } : {
+          redirect_on_completion: "if_required" as const,
+          return_url: `${attempt.snapshot.origin}/checkout/success?order=${attempt.order_id}&session_id={CHECKOUT_SESSION_ID}`,
+        }),
       }, { idempotencyKey: `symnor-checkout-${stripeKey}` });
     }
-    verifySession(session, attempt);
+    verifySession(session, attempt, ownerTest);
 
     stage = "checkout session recording";
     const { data: recorded, error: recordError } = await supabaseAdmin.from(ATTEMPTS).update({ stripe_session_id: session.id }).eq("user_id", user.id).eq("request_key", requestKey).eq("order_id", attempt.order_id).select("order_id").maybeSingle();
@@ -201,6 +224,7 @@ export async function POST(req: Request) {
       const { error: intentError } = await supabaseAdmin.from("orders").update({ payment_intent_id: intentId }).eq("id", attempt.order_id).eq("user_id", user.id);
       if (intentError) databaseError(intentError);
     }
+    if (ownerTest) return reply({ success: true, order_id: attempt.order_id, url: session.url });
     return reply({ success: true, order_id: attempt.order_id, session_id: session.id, clientSecret: session.client_secret });
   } catch (error) {
     if (error instanceof CheckoutError) return reply({ error: error.message, code: error.code }, error.status);
@@ -211,6 +235,7 @@ export async function POST(req: Request) {
     return reply({ error: "We could not prepare your checkout. Please try again or contact SYMNOR.", code: "CHECKOUT_FAILED" }, 500);
   }
 }
+
 
 
 
