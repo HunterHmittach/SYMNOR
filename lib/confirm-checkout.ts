@@ -29,15 +29,15 @@ function logFailure(stage: string, error: unknown) {
 }
 
 function mailPayloads(orderId: number, name: string, email: string, totalCents: number, items: Item[]) {
-  const from = process.env.ORDER_FROM_EMAIL?.trim() || "SYMNOR <onboarding@resend.dev>";
-  const configuredAdmin = process.env.ORDER_EMAIL?.trim() || "symnorofficial@gmail.com";
-  const adminEmail = emailAddress(configuredAdmin) ? configuredAdmin : "symnorofficial@gmail.com";
+  const from = process.env.ORDER_FROM_EMAIL?.trim() || "SYMNOR <orders@symnor.com>";
+  const configuredAdmin = process.env.ORDER_EMAIL?.trim() || "orders@symnor.com";
+  const adminEmail = emailAddress(configuredAdmin) ? configuredAdmin : "orders@symnor.com";
   const summary = items.map((item) => `${item.product_name || "SYMNOR piece"}${item.size ? ` / ${item.size}` : ""} × ${item.quantity} — ${money(priceCents(item.price)! * item.quantity)}`).join("\n");
   const rows = items.map((item) => `<tr><td style="padding:16px 0;border-bottom:1px solid #d8d3c9">${escapeHtml(item.product_name || "SYMNOR piece")}${item.size ? `<br><span style="color:#69655f">Size ${escapeHtml(item.size)}</span>` : ""}<br><span style="color:#69655f">Quantity ${item.quantity}</span></td><td style="text-align:right;padding:16px 0;border-bottom:1px solid #d8d3c9">${money(priceCents(item.price)! * item.quantity)}</td></tr>`).join("");
   const html = (admin: boolean) => `<div style="background:#f4f1ea;color:#141414;padding:40px 24px;font-family:Arial,Helvetica,sans-serif"><div style="max-width:560px;margin:auto"><p style="letter-spacing:6px;font-family:Georgia,serif;font-size:24px">SYMNOR</p><h1 style="font-family:Georgia,serif;font-size:38px;font-weight:normal">${admin ? "A new paid order." : "Your order is confirmed."}</h1><p>${admin ? `Customer: ${escapeHtml(name)}<br>Email: ${escapeHtml(email)}` : `Thank you for your order, ${escapeHtml(name)}.`}</p><p>Order #${orderId}</p><table style="width:100%;border-collapse:collapse">${rows}</table><p style="font-size:20px;margin-top:28px">Total ${money(totalCents)}</p><p>${admin ? "Payment has been confirmed. Review the order before dispatch." : "Your payment has been confirmed. Keep this email for your records."}</p><p><a style="color:#213b40" href="https://symnor.com/${admin ? "admin/orders" : `account/orders/${orderId}`}">${admin ? "View orders" : "View your order"}</a></p><p style="margin-top:40px;color:#69655f;font-size:12px">SYMNOR · Tangier / Amsterdam<br>A symphony of light.</p></div></div>`;
-  const base = { from, replyTo: "symnorofficial@gmail.com" };
+  const base = { from, replyTo: "orders@symnor.com" };
   return {
-    customer: { ...base, to: email, subject: `SYMNOR — Order confirmation #${orderId}`, html: html(false), text: `SYMNOR\n\nThank you for your order, ${name}.\nYour payment is confirmed.\nOrder #${orderId}\n\n${summary}\n\nTotal ${money(totalCents)}\n\nhttps://symnor.com/account/orders/${orderId}\n\nsymnorofficial@gmail.com` },
+    customer: { ...base, to: email, subject: `SYMNOR — Order confirmation #${orderId}`, html: html(false), text: `SYMNOR\n\nThank you for your order, ${name}.\nYour payment is confirmed.\nOrder #${orderId}\n\n${summary}\n\nTotal ${money(totalCents)}\n\nhttps://symnor.com/account/orders/${orderId}\n\norders@symnor.com` },
     admin: { ...base, to: adminEmail, subject: `SYMNOR — New paid order #${orderId}`, html: html(true), text: `SYMNOR\nNew paid order #${orderId}\nCustomer: ${name}\nEmail: ${email}\n\n${summary}\n\nTotal ${money(totalCents)}` },
   };
 }
@@ -129,6 +129,7 @@ export async function confirmCheckout(sessionId: string, expectedOrderId?: numbe
   try { emailStatus = await sendOrderEmails(orderId); } catch (error) { logFailure("email dispatch", error); }
   return { success: true, confirmed: true, order_id: orderId, email_status: emailStatus, total_cents: recorded.receipt.total_cents, purchased: recorded.receipt.purchased };
 }
+
 
 
 
