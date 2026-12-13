@@ -7,7 +7,7 @@ import { AuthProvider } from "./auth-provider";
 const siteTitle = "SYMNOR | A symphony of light.";
 
 const siteDescription =
-  "SYMNOR explores luxury streetwear through silhouette, texture and movement. Discover The First Wing, the debut collection from Tangier and Amsterdam.";
+  "The First Wing begins with the Eighth Door Chain. Discover the first numbered silver edition from SYMNOR, Tangier and Amsterdam.";
 
 const shareImage = {
   url: "/symnor-share.png",

@@ -4,16 +4,7 @@ import supabaseAdmin from "@/lib/supabase-admin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const slugs = [
-  "ascension-zip",
-  "halo-zip",
-  "seraph-tee",
-  "silence-tee",
-  "passage-trouser",
-  "gate-trouser",
-  "eighth-door-chain",
-  "first-wing-cap",
-];
+const slugs = ["eighth-door-chain"];
 
 export async function GET() {
   const headers = { "Cache-Control": "no-store" };

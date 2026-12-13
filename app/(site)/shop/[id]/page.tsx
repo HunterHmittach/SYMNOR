@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import supabase from "@/lib/supabase";
-import { useFirstWingCollection, GarmentDrawing, type CollectionPiece } from "../first-wing";
+import Pendant from "../../components/Pendant";
+import { COLLECTION, type CollectionPiece } from "../first-wing";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -51,7 +52,7 @@ function SymnorWordmark() {
 
 
 export default function ProductPage() {
-  const collection = useFirstWingCollection();
+  const collection = COLLECTION;
   const params = useParams();
   const requestedSlug = Array.isArray(params.id)
     ? params.id[0]
@@ -65,7 +66,7 @@ export default function ProductPage() {
         <div>
           <h1 className={`${displayFont.className} text-6xl font-normal leading-tight`}>Piece not found.</h1>
           <p className="mx-auto mt-5 max-w-sm text-base leading-7 text-[#59564f]">
-            Explore the eight pieces in The First Wing.
+            Discover Chapter 01 of The First Wing.
           </p>
           <Link href="/shop" className="mt-8 inline-flex min-h-12 items-center justify-center border border-[#141414] bg-[#141414] px-6 py-3 text-sm text-[#f4f1ea]">
             Return to the collection
@@ -75,18 +76,11 @@ export default function ProductPage() {
     );
   }
 
-  const previous = collection[(currentIndex - 1 + collection.length) % collection.length];
-  const next = collection[(currentIndex + 1) % collection.length];
-
-  return <ProductDetails key={product.slug} product={product} previous={previous} next={next} total={collection.length} />;
+  return <ProductDetails key={product.slug} product={product} />;
 }
 
-function ProductDetails({ product, previous, next, total }: {
-  product: CollectionPiece;
-  previous: CollectionPiece;
-  next: CollectionPiece;
-  total: number;
-}) {
+function ProductDetails({ product }: { product: CollectionPiece }) {
+  const [back, setBack] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [accessOpen, setAccessOpen] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
@@ -148,7 +142,7 @@ function ProductDetails({ product, previous, next, total }: {
   return (
     <div className={`symnor-product-page ${bodyFont.className}`}>
       <nav className="symnor-product-breadcrumb" aria-label="Breadcrumb">
-        <Link href="/shop">The First Wing</Link>
+        <Link href="/">The First Wing</Link>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{product.name}</span>
       </nav>
@@ -158,17 +152,23 @@ function ProductDetails({ product, previous, next, total }: {
           className="symnor-product-stage"
           style={{ background: product.category === "accessories" ? "#cbc7be" : "#d7d3ca" }}
         >
-          <GarmentDrawing piece={product} className="symnor-product-drawing" />
+          <Pendant back={back} className="symnor-product-drawing" />
+          <button type="button" className="symnor-flip" onClick={() => setBack(!back)}>
+            {back ? "View front" : "View reverse · 0/100"} ↻
+          </button>
         </figure>
 
         <div className="symnor-product-copy">
-          <p className="symnor-product-label">The First Wing · {product.index} / {String(total).padStart(2, "0")}</p>
+          <p className="symnor-product-label">The First Wing · Chapter {product.index}</p>
           <h1 id="symnor-product-title" className={displayFont.className}>{product.name}</h1>
           <p className="symnor-product-description">{product.story}</p>
+          <blockquote className={displayFont.className} style={{ fontSize: "1.65rem", lineHeight: 1.2, marginTop: 22 }}>
+            “Long after a star has faded, its light travels on.”
+          </blockquote>
 
           <dl className="symnor-product-summary">
             <div><dt>Colour</dt><dd>{product.color}</dd></div>
-            <div><dt>Category</dt><dd>{product.type}</dd></div>
+            <div><dt>Edition</dt><dd>1/100 – 100/100</dd></div>
           </dl>
 
           {product.category !== "accessories" && (
@@ -193,17 +193,17 @@ function ProductDetails({ product, previous, next, total }: {
 
           <div className="symnor-product-release">
             <span>Planned release</span>
-            <time dateTime="2027-12-31">31 December 2027</time>
+            <span>To be announced</span>
           </div>
           <button type="button" className="symnor-product-request" onClick={openAccess} aria-haspopup="dialog">
             Request private access
           </button>
-          <p className="symnor-product-access-note">Request early access to The First Wing.</p>
+          <p className="symnor-product-access-note">The designer’s proof, 0/100, stays in the archive.</p>
 
           <dl className="symnor-product-details">
             {[
               ["Material", product.material],
-              ["Silhouette", product.fit],
+              ["Chain", product.fit],
               ["Details", product.detail],
             ].map(([term, description]) => (
               <div key={term}>
@@ -219,23 +219,14 @@ function ProductDetails({ product, previous, next, total }: {
         </div>
       </section>
 
-      <nav className="symnor-product-pagination" aria-label="Browse the collection">
-        <Link href={`/shop/${previous.slug}`} aria-label={`Previous piece, ${previous.name}`}>
-          <span>Previous piece</span>
-          <strong className={displayFont.className}>{previous.name}</strong>
-        </Link>
-        <Link href={`/shop/${next.slug}`} aria-label={`Next piece, ${next.name}`}>
-          <span>Next piece</span>
-          <strong className={displayFont.className}>{next.name}</strong>
-        </Link>
-      </nav>
+
 
       <footer className="symnor-product-footer">
         <Link href="/" className="symnor-product-footer-logo" aria-label="SYMNOR home"><SymnorWordmark /></Link>
         <div className="symnor-product-footer-row">
           <span>Tangier / Amsterdam</span>
           <nav aria-label="Footer">
-            <Link href="/shop">Collection</Link>
+            <Link href="/shop">The chain</Link>
             <Link href="/about">Story</Link>
             <Link href="/contact">Contact</Link>
           </nav>
@@ -257,16 +248,16 @@ function ProductDetails({ product, previous, next, total }: {
       >
         <div className="symnor-product-access-panel">
           <div className="symnor-product-access-top">
-            <p>The First Wing · 2027</p>
+            <p>The First Wing · Chapter 01</p>
             <button type="button" className="symnor-product-access-close" onClick={() => setAccessOpen(false)} aria-label="Close private access">×</button>
           </div>
           <h2 id="symnor-product-access-title" className={displayFont.className}>
-            {requestSent ? "Request received." : "An early beginning."}
+            {requestSent ? "Request received." : "Eighth Door Chain."}
           </h2>
           <p id="symnor-product-access-description" className="symnor-product-access-description">
             {requestSent
-              ? "Thank you for your interest in SYMNOR. We will contact you about early access to The First Wing."
-              : "Leave your details to request early access to the first SYMNOR collection."}
+              ? "Thank you for your interest in SYMNOR. We will contact you about early access to the Eighth Door Chain."
+              : "Leave your details to request early access to the Eighth Door Chain."}
           </p>
 
           {requestSent ? (
@@ -284,7 +275,7 @@ function ProductDetails({ product, previous, next, total }: {
               <button type="submit" className="symnor-product-submit" disabled={requestLoading}>
                 {requestLoading ? "Submitting…" : "Request access"}
               </button>
-              <p className="symnor-product-access-consent">By submitting, you ask SYMNOR to contact you about access to The First Wing.</p>
+              <p className="symnor-product-access-consent">By submitting, you ask SYMNOR to contact you about access to the Eighth Door Chain.</p>
             </form>
           )}
         </div>
@@ -355,6 +346,10 @@ function ProductDetails({ product, previous, next, total }: {
           min-height: 540px;
           height: calc(100svh - 83px);
           overflow: hidden;
+        }
+        .symnor-flip {
+          position: absolute; bottom: 20px; justify-self: center; padding: 12px 21px;
+          color: #141414; background: #f4f1ea; font-size: 13px; cursor: pointer;
         }
         .symnor-product-stage > svg {
           display: block;

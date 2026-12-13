@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import { COLLECTION, GarmentDrawing } from "./shop/first-wing";
+import Pendant from "./components/Pendant";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -13,21 +13,6 @@ const displayFont = Cormorant_Garamond({
 });
 
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
-const LAUNCH_DATE = "2027-12-31T00:00:00+01:00";
-
-function SymnorSymbol() {
-  return (
-    <svg viewBox="-24 -24 808 522" aria-hidden="true" focusable="false">
-      <g fill="currentColor">
-        <path
-          fillRule="evenodd"
-          d="M0 247C81 221 180 180 245 146C306 114 349 70 378 0C398 88 434 146 494 179C559 215 653 228 760 234C668 258 591 285 531 320C461 360 413 412 388 474C353 414 310 370 247 332C175 289 91 262 0 247ZM49 245C126 219 197 187 252 158C308 128 351 87 375 42C395 110 430 158 488 191C541 221 612 235 699 239C634 257 574 280 522 310C459 346 413 390 387 442C355 392 308 352 254 319C191 282 119 256 49 245Z"
-        />
-        <path d="M217 164C263 137 308 110 349 109C396 107 441 132 444 173C448 215 417 244 365 253C339 258 313 258 283 264C261 268 252 278 253 296C254 322 285 340 329 341C398 344 471 331 554 293L560 300C483 341 399 360 329 358C277 357 238 333 237 296C236 268 251 254 278 247C302 241 335 242 363 236C406 228 431 205 428 174C425 142 392 124 349 124C307 125 265 147 217 170Z" />
-      </g>
-    </svg>
-  );
-}
 
 function SymnorWordmark() {
   return (
@@ -62,75 +47,31 @@ function SymnorWordmark() {
   );
 }
 
-function LaunchCountdown() {
-  const [remaining, setRemaining] = useState<number | null>(null);
-
-  useEffect(() => {
-    function updateCountdown() {
-      setRemaining(Math.max(0, new Date(LAUNCH_DATE).getTime() - Date.now()));
-    }
-
-    const initialUpdate = window.setTimeout(updateCountdown, 0);
-    const interval = window.setInterval(updateCountdown, 1_000);
-
-    return () => {
-      window.clearTimeout(initialUpdate);
-      window.clearInterval(interval);
-    };
-  }, []);
-
-  const units = [
-    { label: "Days", duration: 86_400_000, cycle: Infinity },
-    { label: "Hours", duration: 3_600_000, cycle: 24 },
-    { label: "Minutes", duration: 60_000, cycle: 60 },
-    { label: "Seconds", duration: 1_000, cycle: 60 },
-  ];
-
-  return (
-    <div className="symnor-countdown" aria-label="Time until 31 December 2027">
-      {units.map(({ label, duration, cycle }) => (
-        <div className="symnor-time-unit" key={label}>
-          <span className={`symnor-time-value ${displayFont.className}`}>
-            {remaining === null
-              ? "—"
-              : String(Math.floor(remaining / duration) % cycle).padStart(2, "0")}
-          </span>
-          <span className="symnor-time-label">{label}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function HomePage() {
-  const [quarterTurn, setQuarterTurn] = useState(false);
+  const [showBack, setShowBack] = useState(false);
 
   return (
     <div className={`symnor-home ${bodyFont.className}`}>
       <section className="symnor-hero" aria-labelledby="symnor-title">
         <div className="symnor-hero-copy">
-          <p className="symnor-eyebrow symnor-origin">Tangier / Amsterdam</p>
+          <p className="symnor-eyebrow symnor-origin">The First Wing · Chapter 01</p>
           <h1 id="symnor-title" className={displayFont.className}>
-            A symphony
-            <br />
-            <em>of light.</em>
+            Eighth Door<br /><em>Chain.</em>
           </h1>
           <p className="symnor-introduction">
-            A personal language of form, texture and movement.
-            <br className="symnor-desktop-break" />
-            The first chapter of SYMNOR.
+            “Long after a star has faded, its light travels on.”
           </p>
           <div className="symnor-hero-links">
             <Link href="/shop" className="symnor-button">
-              Discover The First Wing
+              Discover the chain
             </Link>
             <Link href="/about" className="symnor-text-link">
               Our story
             </Link>
           </div>
           <p className="symnor-hero-release">
-            First collection
-            <span>31 December 2027</span>
+            925 sterling silver
+            <span>100 numbered pieces</span>
           </p>
         </div>
 
@@ -138,68 +79,25 @@ export default function HomePage() {
           <span className="symnor-light-line" aria-hidden="true" />
           <button
             type="button"
-            className={`symnor-symbol-button ${quarterTurn ? "is-turned" : ""}`}
-            onClick={() => setQuarterTurn((current) => !current)}
-            aria-label="Turn the SYMNOR star a quarter turn"
-            aria-pressed={quarterTurn}
+            className="symnor-symbol-button"
+            onClick={() => setShowBack((current) => !current)}
+            aria-label={showBack ? "Show pendant front" : "Show pendant reverse"}
+            aria-pressed={showBack}
             aria-describedby="symnor-symbol-description"
           >
-            <SymnorSymbol />
+            <Pendant back={showBack} />
           </button>
           <div className="symnor-symbol-caption">
-            <span id="symnor-symbol-description">One mark. Another perspective.</span>
+            <span id="symnor-symbol-description">Design study · 0/100</span>
             <button
               type="button"
               className="symnor-turn-control"
-              onClick={() => setQuarterTurn((current) => !current)}
-              aria-pressed={quarterTurn}
+              onClick={() => setShowBack((current) => !current)}
+              aria-pressed={showBack}
             >
-              {quarterTurn ? "Return to the original" : "Change perspective"}
+              {showBack ? "View front" : "View reverse"}
             </button>
           </div>
-        </div>
-      </section>
-
-      <section className="symnor-collection" aria-labelledby="symnor-collection-title">
-        <div className="symnor-section-heading">
-          <div>
-            <p className="symnor-eyebrow">The debut collection</p>
-            <h2 id="symnor-collection-title" className={displayFont.className}>
-              The First <em>Wing.</em>
-            </h2>
-          </div>
-          <p className="symnor-collection-intro">
-            Eight pieces, from sculpted cotton to silver-toned objects.
-            A first expression of the house.
-          </p>
-        </div>
-
-        <div className="symnor-product-grid">
-          {COLLECTION.map((piece) => (
-            <Link
-              href={`/shop/${piece.slug}`}
-              className="symnor-product"
-              key={piece.slug}
-            >
-              <div className="symnor-product-image">
-                <GarmentDrawing piece={piece} />
-                <span className="symnor-product-action" aria-hidden="true">
-                  Explore piece
-                </span>
-              </div>
-              <div className="symnor-product-info">
-                <h3>{piece.name}</h3>
-                <p>{piece.type} · {piece.color}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className="symnor-collection-bottom">
-          <p>Design studies for the first collection.</p>
-          <Link className="symnor-text-link" href="/shop">
-            Explore the collection
-          </Link>
         </div>
       </section>
 
@@ -240,11 +138,9 @@ export default function HomePage() {
         </div>
         <div className="symnor-release-details">
           <p className="symnor-release-date">
-            <time dateTime={LAUNCH_DATE}>31 December 2027</time>
-          </p>
-          <LaunchCountdown />
-          <Link href="/contact" className="symnor-text-link">
-            Contact the house
+            Chapter 01 · To be announced</p>
+          <Link href="/shop" className="symnor-text-link">
+            Explore the edition
           </Link>
         </div>
       </section>
@@ -256,7 +152,7 @@ export default function HomePage() {
         <div className="symnor-footer-bottom">
           <span>Tangier / Amsterdam</span>
           <nav aria-label="Footer">
-            <Link href="/shop">Collection</Link>
+            <Link href="/shop">The chain</Link>
             <Link href="/about">Story</Link>
             <Link href="/contact">Contact</Link>
           </nav>
@@ -331,7 +227,7 @@ export default function HomePage() {
         }
         .symnor-home .symnor-hero h1 {
           margin-top: 38px;
-          font-size: clamp(68px, 7.8vw, 124px);
+          font-size: clamp(56px, 6.6vw, 114px);
           font-weight: 400;
           line-height: .91;
           letter-spacing: -.045em;
@@ -428,12 +324,12 @@ export default function HomePage() {
           display: grid;
           width: 88%;
           max-width: 660px;
-          aspect-ratio: 1;
+          aspect-ratio: 460 / 550;
           place-items: center;
           border: 0;
           background: transparent;
           color: var(--symnor-ivory);
-          padding: 8%;
+          padding: 0 4% 48px;
         }
 
         .symnor-symbol-button svg {
@@ -762,7 +658,7 @@ export default function HomePage() {
             border-left: 0;
           }
           .symnor-symbol-button {
-            width: min(78%, 460px);
+            width: min(93%, 460px);
             margin-bottom: 45px;
           }
           .symnor-symbol-caption {

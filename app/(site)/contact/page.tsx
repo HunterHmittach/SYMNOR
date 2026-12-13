@@ -217,7 +217,7 @@ export default function ContactPage() {
         <div className="symnor-contact-footer-row">
           <span>Tangier / Amsterdam</span>
           <nav aria-label="Footer">
-            <Link href="/shop">Collection</Link>
+            <Link href="/shop">The chain</Link>
             <Link href="/about">Story</Link>
             <Link href="/contact" aria-current="page">Contact</Link>
           </nav>
