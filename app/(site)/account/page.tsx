@@ -12,20 +12,6 @@ const displayFont = Cormorant_Garamond({
 });
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
 
-function SymnorSymbol() {
-  return (
-    <svg viewBox="-24 -24 808 522" aria-hidden="true" focusable="false">
-      <g fill="currentColor">
-        <path
-          fillRule="evenodd"
-          d="M0 247C81 221 180 180 245 146C306 114 349 70 378 0C398 88 434 146 494 179C559 215 653 228 760 234C668 258 591 285 531 320C461 360 413 412 388 474C353 414 310 370 247 332C175 289 91 262 0 247ZM49 245C126 219 197 187 252 158C308 128 351 87 375 42C395 110 430 158 488 191C541 221 612 235 699 239C634 257 574 280 522 310C459 346 413 390 387 442C355 392 308 352 254 319C191 282 119 256 49 245Z"
-        />
-        <path d="M217 164C263 137 308 110 349 109C396 107 441 132 444 173C448 215 417 244 365 253C339 258 313 258 283 264C261 268 252 278 253 296C254 322 285 340 329 341C398 344 471 331 554 293L560 300C483 341 399 360 329 358C277 357 238 333 237 296C236 268 251 254 278 247C302 241 335 242 363 236C406 228 431 205 428 174C425 142 392 124 349 124C307 125 265 147 217 170Z" />
-      </g>
-    </svg>
-  );
-}
-
 function SymnorWordmark() {
   return (
     <svg viewBox="-2.9106 -2.9106 421.7092 70.5012" role="img" aria-label="SYMNOR">
@@ -64,7 +50,7 @@ function AccountFooter() {
   return (
     <footer className="sa-footer">
       <div className="sa-footer-top">
-        <p>Tangier / Amsterdam</p>
+        <p>Amsterdam</p>
         <nav aria-label="Footer"><Link href="/shop">Collection</Link><Link href="/about">Story</Link><Link href="/contact">Contact</Link></nav>
       </div>
       <Link href="/" aria-label="SYMNOR home" className="sa-wordmark"><SymnorWordmark /></Link>
@@ -177,7 +163,7 @@ export default function AccountPage() {
                 <h1 id="account-title" className={`sa-title ${displayFont.className}`}>Your account.</h1>
                 <p className="sa-text sa-email">{email ? <>Signed in as <span>{email}</span></> : "You are signed in."}</p>
               </div>
-              <div className="sa-heading-symbol"><SymnorSymbol /></div>
+              
             </section>
 
             <section className="sa-account-content" aria-label="Manage your account">
@@ -204,15 +190,15 @@ export default function AccountPage() {
             </section>
 
             <section className="sa-collection-panel" aria-labelledby="account-collection-title">
-              <div><p className="sa-kicker">The debut collection</p><h2 id="account-collection-title" className={displayFont.className}>The First <em>Wing.</em></h2><p>Eight pieces. The first chapter of SYMNOR.</p></div>
-              <Link href="/shop" className="sa-collection-link">Explore the collection</Link>
+              <div><p className="sa-kicker">The debut collection</p><h2 id="account-collection-title" className={displayFont.className}>The First <em>Wing.</em></h2><p>Eight chapters. One piece at a time.</p></div>
+              <Link href="/shop" className="sa-collection-link">Explore Chapter 01</Link>
             </section>
           </>
         )}
       </main>
       <AccountFooter />
       <style>{`
-        .sa-page { background: #f4f1ea; color: #141414; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
+        .sa-page { background: #f3eee4; color: #170f0b; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
         .sa-page *, .sa-page *::before, .sa-page *::after { box-sizing: border-box; }
         .sa-page h1, .sa-page h2, .sa-page p { margin: 0; }
         .sa-page a { color: inherit; text-decoration: none; }
@@ -222,56 +208,53 @@ export default function AccountPage() {
         .sa-page :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
         .sa-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; }
         .sa-title { font-weight: 400; font-size: clamp(64px, 8vw, 116px); line-height: .96; letter-spacing: -.04em; }
-        .sa-title em { color: #e3c776; font-weight: 400; }
+        .sa-title em { color: #e4bb83; font-weight: 400; }
         .sa-text { color: #6b675f; max-width: 35em; }
         .sa-link { display: inline-block; border-bottom: 1px solid currentColor; padding: 4px 0; }
         .sa-link:hover { opacity: .65; }
-        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #141414; border-radius: 0; padding: 14px 24px; background: #141414; color: #f4f1ea; font-size: 14px; }
-        .sa-button:hover { background: #213b40; }
-        .sa-page a.sa-button { color: #f4f1ea; }
+        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #170f0b; border-radius: 0; padding: 14px 24px; background: #170f0b; color: #f3eee4; font-size: 14px; }
+        .sa-button:hover { background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; }
+        .sa-page a.sa-button { color: #f3eee4; }
         .sa-alert { border-left: 2px solid #8a2727; background: #8a272708; padding: 14px 18px; color: #842727; font-size: 14px; }
-        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #141414; color: #f4f1ea; }
+        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #170f0b; color: #f3eee4; }
         .sa-footer-top { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
         .sa-footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
-        .sa-footer a:hover { color: #e3c776; }
+        .sa-footer a:hover { color: #e4bb83; }
         .sa-wordmark { display: block; margin: 58px 0 30px; }
         .sa-wordmark svg { display: block; width: 100%; height: auto; }
-        .sa-copyright { border-top: 1px solid #f4f1ea26; padding-top: 18px; font-size: 12px; color: #f4f1ea99; }
+        .sa-copyright { border-top: 1px solid #f3eee426; padding-top: 18px; font-size: 12px; color: #f3eee499; }
         @media (max-width: 600px) { .sa-footer-top { flex-direction: column; } .sa-wordmark { margin-top: 38px; } }
         @media (prefers-reduced-motion: reduce) { .sa-page *, .sa-page *::before, .sa-page *::after { transition: none !important; animation: none !important; } }
 
-        .sa-account-heading { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 70px clamp(24px, 6vw, 96px) 60px; border-bottom: 1px solid #14141426; }
+        .sa-account-heading { background:linear-gradient(90deg,#120e0bf2,#120e0b75),url("/threshold.webp") center 68%/cover;color:#f6f0e5; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 70px clamp(24px, 6vw, 96px) 60px; border-bottom: 1px solid #170f0b26; }
         .sa-account-heading .sa-title { margin: 30px 0 28px; }
         .sa-email { overflow-wrap: anywhere; }
-        .sa-email span { color: #141414; }
+        .sa-account-heading .sa-email, .sa-email span { color: #f3eee4; }
         .sa-heading-symbol { width: min(24vw, 280px); flex-shrink: 0; color: #213b40; }
         .sa-heading-symbol svg { display: block; width: 100%; height: auto; }
         .sa-account-content { padding: 56px clamp(24px, 6vw, 96px) 70px; }
-        .sa-account-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #14141426; }
+        .sa-account-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #170f0b26; }
         .sa-account-card { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-height: 285px; padding: clamp(24px, 3vw, 44px); }
-        .sa-account-card + .sa-account-card { border-left: 1px solid #14141426; }
+        .sa-account-card + .sa-account-card { border-left: 1px solid #170f0b26; }
         a.sa-account-card:hover { background: #213b400a; }
         .sa-account-card h2 { font-size: clamp(32px, 3vw, 44px); line-height: 1; font-weight: 400; letter-spacing: -.02em; }
         .sa-account-card p { font-size: 15px; color: #6b675f; }
-        .sa-card-action { margin-top: auto; border: 0; border-bottom: 1px solid #14141499; border-radius: 0; padding: 6px 0; background: transparent; color: #141414; font-size: 14px !important; }
+        .sa-card-action { margin-top: auto; border: 0; border-bottom: 1px solid #170f0b99; border-radius: 0; padding: 6px 0; background: transparent; color: #170f0b; font-size: 14px !important; }
         .sa-logout-error { margin-top: 24px !important; }
         .sa-account-help { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-top: 36px; font-size: 14px; color: #6b675f; }
-        .sa-account-help a { color: #141414; }
-        .sa-collection-panel { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 64px clamp(24px, 6vw, 96px); background: #213b40; color: #f4f1ea; }
+        .sa-account-help a { color: #170f0b; }
+        .sa-collection-panel { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 64px clamp(24px, 6vw, 96px); background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; color: #f3eee4; }
         .sa-collection-panel h2 { font-size: clamp(50px, 6vw, 86px); font-weight: 400; line-height: 1; margin: 22px 0 !important; letter-spacing: -.03em; }
-        .sa-collection-panel em { font-weight: 400; color: #e3c776; }
-        .sa-collection-panel p:last-child { color: #f4f1eabf; }
-        .sa-collection-link { border: 1px solid #f4f1ea66; padding: 18px 28px; font-size: 14px; white-space: nowrap; }
-        .sa-collection-link:hover { background: #f4f1ea; color: #213b40; }
+        .sa-collection-panel em { font-weight: 400; color: #e4bb83; }
+        .sa-collection-panel p:last-child { color: #f3eee4bf; }
+        .sa-collection-link { border: 1px solid #f3eee466; padding: 18px 28px; font-size: 14px; white-space: nowrap; }
+        .sa-collection-link:hover { background: #f3eee4; color: #213b40; }
         .sa-account-state { min-height: 60vh; padding: 80px clamp(24px, 6vw, 96px); }
         .sa-state-title { font-weight: 400; font-size: clamp(44px, 6vw, 80px); line-height: 1; margin: 32px 0 24px !important; }
         .sa-state-actions { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
-        @media (max-width: 900px) { .sa-account-heading { padding-top: 48px; } .sa-account-grid { grid-template-columns: 1fr; } .sa-account-card { min-height: 220px; padding: 30px; } .sa-account-card + .sa-account-card { border-left: 0; border-top: 1px solid #14141426; } .sa-account-card h2 { font-size: 42px; } .sa-collection-panel { align-items: flex-start; flex-direction: column; } }
+        @media (max-width: 900px) { .sa-account-heading { padding-top: 48px; } .sa-account-grid { grid-template-columns: 1fr; } .sa-account-card { min-height: 220px; padding: 30px; } .sa-account-card + .sa-account-card { border-left: 0; border-top: 1px solid #170f0b26; } .sa-account-card h2 { font-size: 42px; } .sa-collection-panel { align-items: flex-start; flex-direction: column; } }
         @media (max-width: 600px) { .sa-heading-symbol { display: none; } .sa-account-heading .sa-title { font-size: 64px; } .sa-account-content { padding-top: 32px; padding-bottom: 42px; } .sa-account-card { padding: 26px; } }
       `}</style>
     </div>
   );
 }
-
-
-

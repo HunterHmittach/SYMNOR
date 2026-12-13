@@ -64,7 +64,7 @@ function AccountFooter() {
   return (
     <footer className="sa-footer">
       <div className="sa-footer-top">
-        <p>Tangier / Amsterdam</p>
+        <p>Amsterdam</p>
         <nav aria-label="Footer"><Link href="/shop">Collection</Link><Link href="/about">Story</Link><Link href="/contact">Contact</Link></nav>
       </div>
       <Link href="/" aria-label="SYMNOR home" className="sa-wordmark"><SymnorWordmark /></Link>
@@ -336,7 +336,7 @@ export default function AccountOrderDetailPage() {
                   <div className="sd-summary-help"><p>A question about this order?</p><Link href="/contact" className="sa-link">Contact SYMNOR</Link></div>
                 </aside>
               </div>
-              <Link href="/shop" className="sa-link sd-explore">Explore the collection</Link>
+              <Link href="/shop" className="sa-link sd-explore">Explore Chapter 01</Link>
             </div>
           </>
         ) : (
@@ -351,7 +351,7 @@ export default function AccountOrderDetailPage() {
       </main>
       <AccountFooter />
       <style>{`
-        .sa-page { background: #f4f1ea; color: #141414; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
+        .sa-page { background: #f3eee4; color: #170f0b; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
         .sa-page *, .sa-page *::before, .sa-page *::after { box-sizing: border-box; }
         .sa-page h1, .sa-page h2, .sa-page p { margin: 0; }
         .sa-page a { color: inherit; text-decoration: none; }
@@ -361,40 +361,40 @@ export default function AccountOrderDetailPage() {
         .sa-page :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
         .sa-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; }
         .sa-title { font-weight: 400; font-size: clamp(64px, 8vw, 116px); line-height: .96; letter-spacing: -.04em; }
-        .sa-title em { color: #e3c776; font-weight: 400; }
+        .sa-title em { color: #e4bb83; font-weight: 400; }
         .sa-text { color: #6b675f; max-width: 35em; }
         .sa-link { display: inline-block; border-bottom: 1px solid currentColor; padding: 4px 0; }
         .sa-link:hover { opacity: .65; }
-        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #141414; border-radius: 0; padding: 14px 24px; background: #141414; color: #f4f1ea; font-size: 14px; }
-        .sa-button:hover { background: #213b40; }
-        .sa-page a.sa-button { color: #f4f1ea; }
+        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #170f0b; border-radius: 0; padding: 14px 24px; background: #170f0b; color: #f3eee4; font-size: 14px; }
+        .sa-button:hover { background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; }
+        .sa-page a.sa-button { color: #f3eee4; }
         .sa-alert { border-left: 2px solid #8a2727; background: #8a272708; padding: 14px 18px; color: #842727; font-size: 14px; }
-        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #141414; color: #f4f1ea; }
+        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #170f0b; color: #f3eee4; }
         .sa-footer-top { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
         .sa-footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
-        .sa-footer a:hover { color: #e3c776; }
+        .sa-footer a:hover { color: #e4bb83; }
         .sa-wordmark { display: block; margin: 58px 0 30px; }
         .sa-wordmark svg { display: block; width: 100%; height: auto; }
-        .sa-copyright { border-top: 1px solid #f4f1ea26; padding-top: 18px; font-size: 12px; color: #f4f1ea99; }
+        .sa-copyright { border-top: 1px solid #f3eee426; padding-top: 18px; font-size: 12px; color: #f3eee499; }
         @media (max-width: 600px) { .sa-footer-top { flex-direction: column; } .sa-wordmark { margin-top: 38px; } }
         @media (prefers-reduced-motion: reduce) { .sa-page *, .sa-page *::before, .sa-page *::after { transition: none !important; animation: none !important; } }
 
 
 
         .sd-back { padding: 36px clamp(24px, 6vw, 96px) 0; font-size: 14px; }
-        .sd-heading { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 44px clamp(24px, 6vw, 96px); border-bottom: 1px solid #14141426; }
+        .sd-heading { display: flex; justify-content: space-between; align-items: center; gap: 28px; padding: 44px clamp(24px, 6vw, 96px); border-bottom: 1px solid #170f0b26; }
         .sd-title { font-size: clamp(52px, 7vw, 100px); font-weight: 400; line-height: 1; letter-spacing: -.03em; margin: 24px 0 !important; overflow-wrap: anywhere; }
-        .sd-badge { border: 1px solid #14141433; padding: 8px 16px; color: #60533a; font-size: 14px; flex-shrink: 0; }
+        .sd-badge { border: 1px solid #170f0b33; padding: 8px 16px; color: #60533a; font-size: 14px; flex-shrink: 0; }
         .sd-badge-positive { color: #213b40; background: #213b400c; border-color: #213b4033; }
-        .sd-badge-muted { color: #6b675f; background: #14141405; }
+        .sd-badge-muted { color: #6b675f; background: #170f0b05; }
         .sd-content { padding: 48px clamp(24px, 6vw, 96px) 64px; }
         .sd-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); align-items: start; gap: 38px; }
-        .sd-items { min-width: 0; border: 1px solid #14141426; }
-        .sd-section-heading { border-bottom: 1px solid #14141426; padding: 24px 28px; }
+        .sd-items { min-width: 0; border: 1px solid #170f0b26; }
+        .sd-section-heading { border-bottom: 1px solid #170f0b26; padding: 24px 28px; }
         .sd-section-heading h2, .sd-summary h2 { font-size: 36px; font-weight: 400; line-height: 1.1; letter-spacing: -.02em; }
         .sd-item-list { padding: 0; margin: 0; list-style: none; }
         .sd-item { display: grid; grid-template-columns: 100px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 28px; }
-        .sd-item + .sd-item { border-top: 1px solid #14141426; }
+        .sd-item + .sd-item { border-top: 1px solid #170f0b26; }
         .sd-image { width: 100px; height: 125px; background: #e7e2d8; }
         .sd-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
         .sd-image-placeholder { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 10px; color: #6b675f; font-size: 10px; line-height: 1.4; }
@@ -402,24 +402,24 @@ export default function AccountOrderDetailPage() {
         .sd-item h3 { font-size: 29px; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; margin: 0 0 16px; overflow-wrap: anywhere; }
         .sd-item-meta { margin: 0; font-size: 13px; color: #6b675f; }
         .sd-item-meta div { display: flex; gap: 10px; flex-wrap: wrap; }
-        .sd-item-meta dd { margin: 0; color: #141414; }
+        .sd-item-meta dd { margin: 0; color: #170f0b; }
         .sd-line-total { text-align: right; font-variant-numeric: tabular-nums; }
         .sd-line-total span { font-size: 12px; color: #6b675f; }
         .sd-line-total p { font-size: 15px; margin-top: 6px !important; }
-        .sd-summary { background: #213b40; color: #f4f1ea; padding: 30px; min-width: 0; }
+        .sd-summary { background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; color: #f3eee4; padding: 30px; min-width: 0; }
         .sd-summary-data { margin: 30px 0 0; font-size: 14px; }
         .sd-summary-data div { display: flex; justify-content: space-between; gap: 18px; margin-top: 14px; }
-        .sd-summary-data dt { color: #f4f1eabf; }
+        .sd-summary-data dt { color: #f3eee4bf; }
         .sd-summary-data dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
-        .sd-grand-total { border-top: 1px solid #f4f1ea33; padding-top: 22px; margin-top: 24px !important; }
-        .sd-grand-total dd { color: #e3c776; font-variant-numeric: tabular-nums; font-size: 20px; }
-        .sd-shipping { border-top: 1px solid #f4f1ea33; margin-top: 28px; padding-top: 24px; }
-        .sd-shipping h3 { font-weight: 400; font-size: 13px; color: #f4f1eabf; margin: 0 0 12px; }
+        .sd-grand-total { border-top: 1px solid #f3eee433; padding-top: 22px; margin-top: 24px !important; }
+        .sd-grand-total dd { color: #e4bb83; font-variant-numeric: tabular-nums; font-size: 20px; }
+        .sd-shipping { border-top: 1px solid #f3eee433; margin-top: 28px; padding-top: 24px; }
+        .sd-shipping h3 { font-weight: 400; font-size: 13px; color: #f3eee4bf; margin: 0 0 12px; }
         .sd-shipping p { font-size: 14px; overflow-wrap: anywhere; }
-        .sd-summary-help { border-top: 1px solid #f4f1ea33; padding-top: 24px; margin-top: 28px; font-size: 13px; }
-        .sd-summary-help p { color: #f4f1eabf; margin-bottom: 10px !important; }
+        .sd-summary-help { border-top: 1px solid #f3eee433; padding-top: 24px; margin-top: 28px; font-size: 13px; }
+        .sd-summary-help p { color: #f3eee4bf; margin-bottom: 10px !important; }
         .sd-items-message { padding: 30px; color: #6b675f; font-size: 14px; }
-        .sd-items-message button { margin-top: 12px; color: #141414; }
+        .sd-items-message button { margin-top: 12px; color: #170f0b; }
         .sd-text-button { background: transparent; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; }
         .sd-explore { margin-top: 32px; font-size: 14px; }
         .sd-state { min-height: 55vh; display: flex; align-items: flex-start; justify-content: center; flex-direction: column; gap: 24px; padding: 60px clamp(24px, 6vw, 96px); }
@@ -430,6 +430,3 @@ export default function AccountOrderDetailPage() {
     </div>
   );
 }
-
-
-

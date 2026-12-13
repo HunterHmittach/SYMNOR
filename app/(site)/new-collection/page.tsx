@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function CollectionPage() {
-  redirect("/shop/eighth-door-chain");
+export default function PreviousCollectionLink() {
+  redirect("/shop");
 }

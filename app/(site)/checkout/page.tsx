@@ -66,7 +66,7 @@ function AccountFooter() {
   return (
     <footer className="sa-footer">
       <div className="sa-footer-top">
-        <p>Tangier / Amsterdam</p>
+        <p>Amsterdam</p>
         <nav aria-label="Footer"><Link href="/shop">Collection</Link><Link href="/about">Story</Link><Link href="/contact">Contact</Link></nav>
       </div>
       <Link href="/" aria-label="SYMNOR home" className="sa-wordmark"><SymnorWordmark /></Link>
@@ -422,7 +422,7 @@ export default function CheckoutPage() {
       <section className="sc-content" aria-label="Checkout" aria-busy={!cartLoaded}>
         {!cartLoaded ? <div className="sc-state"><p role="status">Loading your checkout…</p></div>
           : cartError ? <div className="sc-state"><h2 className={displayFont.className}>A moment, please.</h2><p role="alert" className="sa-text">{cartError}</p><Link className="sa-button" href="/cart">Return to your bag</Link></div>
-          : cart.length === 0 ? <div className="sc-state sc-empty"><div className="sc-empty-symbol"><SymnorSymbol /></div><h2 className={displayFont.className}>Your next chapter awaits.</h2><p className="sa-text">Your bag is currently empty.</p><Link className="sa-button" href="/shop">Explore the collection</Link></div>
+          : cart.length === 0 ? <div className="sc-state sc-empty"><div className="sc-empty-symbol"><SymnorSymbol /></div><h2 className={displayFont.className}>Your next chapter awaits.</h2><p className="sa-text">Your bag is currently empty.</p><Link className="sa-button" href="/shop">Explore Chapter 01</Link></div>
           : <>
             {notice && <p role="status" className="sc-notice">{notice}</p>}
             {cartChanged && <p role="status" className="sc-notice">Your bag has changed elsewhere. This payment covers the selection shown on this page. <Link href="/cart" className="sa-link">Review your bag</Link></p>}
@@ -444,7 +444,7 @@ export default function CheckoutPage() {
     </main>
     <AccountFooter />
     <style>{`
-        .sa-page { background: #f4f1ea; color: #141414; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
+        .sa-page { background: #f3eee4; color: #170f0b; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
         .sa-page *, .sa-page *::before, .sa-page *::after { box-sizing: border-box; }
         .sa-page h1, .sa-page h2, .sa-page p { margin: 0; }
         .sa-page a { color: inherit; text-decoration: none; }
@@ -454,41 +454,41 @@ export default function CheckoutPage() {
         .sa-page :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
         .sa-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; }
         .sa-title { font-weight: 400; font-size: clamp(64px, 8vw, 116px); line-height: .96; letter-spacing: -.04em; }
-        .sa-title em { color: #e3c776; font-weight: 400; }
+        .sa-title em { color: #e4bb83; font-weight: 400; }
         .sa-text { color: #6b675f; max-width: 35em; }
         .sa-link { display: inline-block; border-bottom: 1px solid currentColor; padding: 4px 0; }
         .sa-link:hover { opacity: .65; }
-        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #141414; border-radius: 0; padding: 14px 24px; background: #141414; color: #f4f1ea; font-size: 14px; }
-        .sa-button:hover { background: #213b40; }
-        .sa-page a.sa-button { color: #f4f1ea; }
+        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #170f0b; border-radius: 0; padding: 14px 24px; background: #170f0b; color: #f3eee4; font-size: 14px; }
+        .sa-button:hover { background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; }
+        .sa-page a.sa-button { color: #f3eee4; }
         .sa-alert { border-left: 2px solid #8a2727; background: #8a272708; padding: 14px 18px; color: #842727; font-size: 14px; }
-        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #141414; color: #f4f1ea; }
+        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #170f0b; color: #f3eee4; }
         .sa-footer-top { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
         .sa-footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
-        .sa-footer a:hover { color: #e3c776; }
+        .sa-footer a:hover { color: #e4bb83; }
         .sa-wordmark { display: block; margin: 58px 0 30px; }
         .sa-wordmark svg { display: block; width: 100%; height: auto; }
-        .sa-copyright { border-top: 1px solid #f4f1ea26; padding-top: 18px; font-size: 12px; color: #f4f1ea99; }
+        .sa-copyright { border-top: 1px solid #f3eee426; padding-top: 18px; font-size: 12px; color: #f3eee499; }
         @media (max-width: 600px) { .sa-footer-top { flex-direction: column; } .sa-wordmark { margin-top: 38px; } }
         @media (prefers-reduced-motion: reduce) { .sa-page *, .sa-page *::before, .sa-page *::after { transition: none !important; animation: none !important; } }
 
 
 
-      .sc-heading { padding: 36px clamp(24px, 6vw, 96px) 42px; border-bottom: 1px solid #14141426; }
+      .sc-heading { padding: 36px clamp(24px, 6vw, 96px) 42px; border-bottom: 1px solid #170f0b26; }
       .sc-back { font-size: 14px; margin-bottom: 40px; }
       .sc-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
       .sc-heading .sa-title { margin: 22px 0 24px !important; }
       .sc-stripe-label { font-size: 13px; color: #6b675f; }
       .sc-email { color: #6b675f; font-size: 14px; margin-top: 26px !important; overflow-wrap: anywhere; }
-      .sc-email span { color: #141414; }
+      .sc-email span { color: #170f0b; }
       .sc-content { padding: 40px clamp(24px, 6vw, 96px) 64px; min-height: 50vh; }
       .sc-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 36px; align-items: start; }
-      .sc-order { border: 1px solid #14141426; }
+      .sc-order { border: 1px solid #170f0b26; }
       .sc-section-heading { padding: 28px; }
       .sc-section-heading .sa-kicker { color: #6b675f; }
       .sc-section-heading h2, .sc-payment > h2 { font-size: clamp(42px, 4vw, 56px); font-weight: 400; line-height: 1; letter-spacing: -.03em; margin-top: 18px !important; }
       .sc-items { list-style: none; padding: 0; margin: 0; }
-      .sc-item { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 26px 28px; border-top: 1px solid #14141426; }
+      .sc-item { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; align-items: start; gap: 20px; padding: 26px 28px; border-top: 1px solid #170f0b26; }
       .sc-item h3 { font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-weight: 400; margin: 0 0 12px; overflow-wrap: anywhere; }
       .sc-item div > p { font-size: 13px; color: #6b675f; }
       .sc-image { width: 80px; height: 104px; overflow: hidden; background: #e7e2d8; }
@@ -496,15 +496,15 @@ export default function CheckoutPage() {
       .sc-image-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; gap: 12px; font-size: 9px; text-align: center; color: #6b675f; padding: 8px; }
       .sc-image-placeholder svg { width: 64px; max-width: 100%; height: auto; color: #213b40; }
       .sc-line-total { font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
-      .sc-summary { border-top: 1px solid #14141426; margin: 0; padding: 28px; background: #213b40; color: #f4f1ea; }
+      .sc-summary { border-top: 1px solid #170f0b26; margin: 0; padding: 28px; background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; color: #f3eee4; }
       .sc-summary div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; font-size: 14px; }
-      .sc-summary dt { color: #f4f1eabf; }
+      .sc-summary dt { color: #f3eee4bf; }
       .sc-summary dd { margin: 0; }
-      .sc-summary .sc-subtotal { border-top: 1px solid #f4f1ea33; padding-top: 20px; margin-top: 20px; }
-      .sc-subtotal dd { font-size: 26px; color: #e3c776; font-variant-numeric: tabular-nums; }
+      .sc-summary .sc-subtotal { border-top: 1px solid #f3eee433; padding-top: 20px; margin-top: 20px; }
+      .sc-subtotal dd { font-size: 26px; color: #e4bb83; font-variant-numeric: tabular-nums; }
       .sc-amount-note { font-size: 13px; color: #6b675f; padding: 20px 28px; }
       .sc-edit { margin: 0 28px 24px; font-size: 13px; }
-      .sc-payment { border: 1px solid #14141426; background: #fff; padding: 30px; min-width: 0; }
+      .sc-payment { border: 1px solid #170f0b26; background: #fff; padding: 30px; min-width: 0; }
       .sc-payment > .sa-kicker { color: #6b675f; }
       .sc-payment-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding: 32px 0 10px; }
       .sc-payment-symbol { color: #213b40; width: 160px; align-self: center; margin: 28px 0; }
@@ -516,19 +516,16 @@ export default function CheckoutPage() {
       .sc-payment-form { margin-top: 30px; min-height: 300px; }
       .sc-form-loading { font-size: 14px; padding: 28px 0; color: #6b675f; }
       .sc-form-error { display: grid; gap: 24px; padding: 28px 0; font-size: 14px; }
-      .sc-state { min-height: 300px; padding: 40px; border: 1px solid #14141426; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; }
+      .sc-state { min-height: 300px; padding: 40px; border: 1px solid #170f0b26; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; }
       .sc-state h2 { font-size: clamp(42px, 5vw, 64px); line-height: 1; font-weight: 400; letter-spacing: -.03em; }
       .sc-empty { align-items: center; text-align: center; padding: 54px 24px; }
       .sc-empty-symbol { width: 100px; color: #213b40; }
       .sc-empty-symbol svg { display: block; width: 100%; height: auto; }
       .sc-notice { font-size: 14px; background: #213b4009; border-left: 2px solid #213b40; padding: 14px 18px; margin-bottom: 24px !important; }
       .sc-help { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 44px; font-size: 14px; color: #6b675f; }
-      .sc-help a { color: #141414; }
+      .sc-help a { color: #170f0b; }
       @media (max-width: 1100px) { .sc-grid { grid-template-columns: 1fr; } .sc-payment { padding: 28px; } }
       @media (max-width: 620px) { .sc-heading-row { flex-direction: column; align-items: flex-start; } .sc-heading .sa-title { font-size: 64px; } .sc-item { grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 24px; } .sc-image { width: 64px; height: 83px; } .sc-line-total { grid-column: 2; text-align: left; } .sc-payment { padding: 24px 16px; } .sc-state { padding: 30px 24px; } }
     `}</style>
   </div>;
 }
-
-
-

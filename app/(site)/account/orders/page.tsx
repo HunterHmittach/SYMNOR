@@ -64,7 +64,7 @@ function AccountFooter() {
   return (
     <footer className="sa-footer">
       <div className="sa-footer-top">
-        <p>Tangier / Amsterdam</p>
+        <p>Amsterdam</p>
         <nav aria-label="Footer"><Link href="/shop">Collection</Link><Link href="/about">Story</Link><Link href="/contact">Contact</Link></nav>
       </div>
       <Link href="/" aria-label="SYMNOR home" className="sa-wordmark"><SymnorWordmark /></Link>
@@ -242,7 +242,7 @@ export default function AccountOrdersPage() {
           <Link className="sa-link so-back" href="/account">Back to account</Link>
           <div className="so-heading-row">
             <div><p className="sa-kicker">Your SYMNOR account</p><h1 id="orders-title" className={`sa-title ${displayFont.className}`}>Your orders.</h1><p className="sa-text">Order history, details and shipping information.</p></div>
-            <Link href="/shop" className="sa-button">Explore the collection</Link>
+            <Link href="/shop" className="sa-button">Explore Chapter 01</Link>
           </div>
           {email && <p className="so-email">Signed in as <span>{email}</span></p>}
         </section>
@@ -294,7 +294,7 @@ export default function AccountOrdersPage() {
       </main>
       <AccountFooter />
       <style>{`
-        .sa-page { background: #f4f1ea; color: #141414; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
+        .sa-page { background: #f3eee4; color: #170f0b; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
         .sa-page *, .sa-page *::before, .sa-page *::after { box-sizing: border-box; }
         .sa-page h1, .sa-page h2, .sa-page p { margin: 0; }
         .sa-page a { color: inherit; text-decoration: none; }
@@ -304,67 +304,64 @@ export default function AccountOrdersPage() {
         .sa-page :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
         .sa-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; }
         .sa-title { font-weight: 400; font-size: clamp(64px, 8vw, 116px); line-height: .96; letter-spacing: -.04em; }
-        .sa-title em { color: #e3c776; font-weight: 400; }
+        .sa-title em { color: #e4bb83; font-weight: 400; }
         .sa-text { color: #6b675f; max-width: 35em; }
         .sa-link { display: inline-block; border-bottom: 1px solid currentColor; padding: 4px 0; }
         .sa-link:hover { opacity: .65; }
-        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #141414; border-radius: 0; padding: 14px 24px; background: #141414; color: #f4f1ea; font-size: 14px; }
-        .sa-button:hover { background: #213b40; }
-        .sa-page a.sa-button { color: #f4f1ea; }
+        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #170f0b; border-radius: 0; padding: 14px 24px; background: #170f0b; color: #f3eee4; font-size: 14px; }
+        .sa-button:hover { background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; }
+        .sa-page a.sa-button { color: #f3eee4; }
         .sa-alert { border-left: 2px solid #8a2727; background: #8a272708; padding: 14px 18px; color: #842727; font-size: 14px; }
-        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #141414; color: #f4f1ea; }
+        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #170f0b; color: #f3eee4; }
         .sa-footer-top { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
         .sa-footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
-        .sa-footer a:hover { color: #e3c776; }
+        .sa-footer a:hover { color: #e4bb83; }
         .sa-wordmark { display: block; margin: 58px 0 30px; }
         .sa-wordmark svg { display: block; width: 100%; height: auto; }
-        .sa-copyright { border-top: 1px solid #f4f1ea26; padding-top: 18px; font-size: 12px; color: #f4f1ea99; }
+        .sa-copyright { border-top: 1px solid #f3eee426; padding-top: 18px; font-size: 12px; color: #f3eee499; }
         @media (max-width: 600px) { .sa-footer-top { flex-direction: column; } .sa-wordmark { margin-top: 38px; } }
         @media (prefers-reduced-motion: reduce) { .sa-page *, .sa-page *::before, .sa-page *::after { transition: none !important; animation: none !important; } }
 
 
-        .so-heading { padding: 38px clamp(24px, 6vw, 96px) 42px; border-bottom: 1px solid #14141426; }
+        .so-heading { padding: 38px clamp(24px, 6vw, 96px) 42px; border-bottom: 1px solid #170f0b26; }
         .so-back { font-size: 14px; margin-bottom: 46px; }
         .so-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
         .so-heading .sa-title { margin: 24px 0 !important; }
         .so-heading .sa-button { flex-shrink: 0; }
         .so-email { font-size: 14px; color: #6b675f; margin-top: 30px !important; overflow-wrap: anywhere; }
-        .so-email span { color: #141414; }
+        .so-email span { color: #170f0b; }
         .so-content { min-height: 50vh; padding: 40px clamp(24px, 6vw, 96px) 70px; }
         .so-results { color: #6b675f; font-size: 14px; margin-bottom: 20px !important; }
-        .so-orders { list-style: none; padding: 0; margin: 0; border: 1px solid #14141426; }
-        .so-orders li + li { border-top: 1px solid #14141426; }
+        .so-orders { list-style: none; padding: 0; margin: 0; border: 1px solid #170f0b26; }
+        .so-orders li + li { border-top: 1px solid #170f0b26; }
         .so-order { display: block; padding: 32px 36px; transition: background .2s; }
         .so-order:hover { background: #213b4009; }
         .so-order-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
         .so-order h2 { font-size: 36px; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
-        .so-badge { display: inline-block; border: 1px solid #14141433; padding: 5px 12px; font-size: 13px; color: #60533a; }
+        .so-badge { display: inline-block; border: 1px solid #170f0b33; padding: 5px 12px; font-size: 13px; color: #60533a; }
         .so-badge-positive { background: #213b400c; border-color: #213b4033; color: #213b40; }
-        .so-badge-muted { background: #14141405; color: #6b675f; }
+        .so-badge-muted { background: #170f0b05; color: #6b675f; }
         .so-details { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 24px; margin: 28px 0 20px; }
         .so-details div { min-width: 0; }
         .so-details dt { color: #6b675f; font-size: 13px; margin-bottom: 7px; }
         .so-details dd { margin: 0; overflow-wrap: anywhere; font-size: 15px; }
         .so-total { text-align: right; font-variant-numeric: tabular-nums; }
-        .so-view { display: inline-block; border-bottom: 1px solid #14141466; padding: 4px 0; font-size: 13px; }
-        .so-state { display: flex; min-height: 280px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 22px; padding: 40px; border: 1px solid #14141426; }
+        .so-view { display: inline-block; border-bottom: 1px solid #170f0b66; padding: 4px 0; font-size: 13px; }
+        .so-state { display: flex; min-height: 280px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 22px; padding: 40px; border: 1px solid #170f0b26; }
         .so-state h2 { font-size: clamp(40px, 5vw, 64px); font-weight: 400; letter-spacing: -.03em; line-height: 1; }
         .so-state .sa-text { max-width: 36em; }
         .so-empty { align-items: center; text-align: center; padding: 56px 24px; }
         .so-symbol { width: 100px; color: #213b40; margin-bottom: 10px; }
         .so-symbol svg { display: block; width: 100%; height: auto; }
         .so-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; font-size: 14px; }
-        .so-pagination button { border: 1px solid #14141466; background: transparent; color: #141414; padding: 12px 20px; min-height: 48px; }
+        .so-pagination button { border: 1px solid #170f0b66; background: transparent; color: #170f0b; padding: 12px 20px; min-height: 48px; }
         .so-pagination button:hover:enabled { background: #213b400c; }
         .so-pagination button:disabled { opacity: .35; cursor: default; }
         .so-help { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 38px; color: #6b675f; font-size: 14px; }
-        .so-help a { color: #141414; }
+        .so-help a { color: #170f0b; }
         @media (max-width: 800px) { .so-heading-row { flex-direction: column; align-items: flex-start; } .so-details { grid-template-columns: 1fr 1fr; } .so-tracking { grid-column: 1 / -1; grid-row: 2; } .so-order { padding: 28px 24px; } .so-back { margin-bottom: 32px; } }
         @media (max-width: 480px) { .so-heading .sa-title { font-size: 60px; } .so-order-top { align-items: flex-start; flex-direction: column; gap: 14px; } .so-order h2 { font-size: 32px; } .so-state { padding: 30px 24px; } .so-pagination button { padding-inline: 14px; } }
       `}</style>
     </div>
   );
 }
-
-
-

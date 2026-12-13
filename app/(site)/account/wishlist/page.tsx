@@ -65,7 +65,7 @@ function AccountFooter() {
   return (
     <footer className="sa-footer">
       <div className="sa-footer-top">
-        <p>Tangier / Amsterdam</p>
+        <p>Amsterdam</p>
         <nav aria-label="Footer"><Link href="/shop">Collection</Link><Link href="/about">Story</Link><Link href="/contact">Contact</Link></nav>
       </div>
       <Link href="/" aria-label="SYMNOR home" className="sa-wordmark"><SymnorWordmark /></Link>
@@ -263,7 +263,7 @@ export default function WishlistPage() {
       <main>
         <section className="sw-heading" aria-labelledby="wishlist-title">
           <Link href="/account" className="sa-link sw-back">Back to account</Link>
-          <div className="sw-heading-row"><div><p className="sa-kicker">Your SYMNOR account</p><h1 id="wishlist-title" ref={headingRef} tabIndex={-1} className={`sa-title ${displayFont.className}`}>Saved pieces.</h1><p className="sa-text">The pieces you want to return to.</p></div><Link href="/shop" className="sa-button">Explore the collection</Link></div>
+          <div className="sw-heading-row"><div><p className="sa-kicker">Your SYMNOR account</p><h1 id="wishlist-title" ref={headingRef} tabIndex={-1} className={`sa-title ${displayFont.className}`}>Saved pieces.</h1><p className="sa-text">The pieces you want to return to.</p></div><Link href="/shop" className="sa-button">Explore Chapter 01</Link></div>
           {email && <p className="sw-email">Signed in as <span>{email}</span></p>}
         </section>
 
@@ -282,7 +282,7 @@ export default function WishlistPage() {
                   const removing = removingIds.includes(item.id);
                   return (
                     <li key={item.id} className="sw-card">
-                      <Link href={href} className="sw-image-link" aria-label={piece ? `View ${name}` : `Explore the collection, saved item ${name}`}><SavedImage key={item.product_image || "unavailable"} item={item} /></Link>
+                      <Link href={href} className="sw-image-link" aria-label={piece ? `View ${name}` : `Explore Chapter 01, saved item ${name}`}><SavedImage key={item.product_image || "unavailable"} item={item} /></Link>
                       <div className="sw-card-copy"><h2 className={displayFont.className}>{name}</h2><p className="sw-price">{savedPrice(item.price)}</p><div className="sw-actions"><Link className="sa-link" href={href}>{piece ? "View piece" : "Explore collection"}</Link><button type="button" disabled={removing} aria-label={removing ? `Removing ${name}` : `Remove ${name} from wishlist`} aria-describedby={itemErrors[item.id] ? `wishlist-error-${item.id}` : undefined} onClick={(event) => void removeFromWishlist(item, event.currentTarget)} className="sa-link sw-text-button">{removing ? "Removing…" : "Remove"}</button></div>
                         {itemErrors[item.id] && <p role="alert" id={`wishlist-error-${item.id}`} className="sw-item-error">{itemErrors[item.id]}</p>}
                       </div>
@@ -296,7 +296,7 @@ export default function WishlistPage() {
       </main>
       <AccountFooter />
       <style>{`
-        .sa-page { background: #f4f1ea; color: #141414; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
+        .sa-page { background: #f3eee4; color: #170f0b; min-height: 100vh; padding-top: 83px; font-size: 16px; line-height: 1.65; }
         .sa-page *, .sa-page *::before, .sa-page *::after { box-sizing: border-box; }
         .sa-page h1, .sa-page h2, .sa-page p { margin: 0; }
         .sa-page a { color: inherit; text-decoration: none; }
@@ -306,32 +306,32 @@ export default function WishlistPage() {
         .sa-page :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
         .sa-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .16em; }
         .sa-title { font-weight: 400; font-size: clamp(64px, 8vw, 116px); line-height: .96; letter-spacing: -.04em; }
-        .sa-title em { color: #e3c776; font-weight: 400; }
+        .sa-title em { color: #e4bb83; font-weight: 400; }
         .sa-text { color: #6b675f; max-width: 35em; }
         .sa-link { display: inline-block; border-bottom: 1px solid currentColor; padding: 4px 0; }
         .sa-link:hover { opacity: .65; }
-        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #141414; border-radius: 0; padding: 14px 24px; background: #141414; color: #f4f1ea; font-size: 14px; }
-        .sa-button:hover { background: #213b40; }
-        .sa-page a.sa-button { color: #f4f1ea; }
+        .sa-button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 1px solid #170f0b; border-radius: 0; padding: 14px 24px; background: #170f0b; color: #f3eee4; font-size: 14px; }
+        .sa-button:hover { background: linear-gradient(90deg, #130e0aee, #170e09a8), url("/threshold.webp") center 65% / cover; }
+        .sa-page a.sa-button { color: #f3eee4; }
         .sa-alert { border-left: 2px solid #8a2727; background: #8a272708; padding: 14px 18px; color: #842727; font-size: 14px; }
-        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #141414; color: #f4f1ea; }
+        .sa-footer { padding: 44px clamp(20px, 5vw, 80px) 24px; background: #170f0b; color: #f3eee4; }
         .sa-footer-top { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; }
         .sa-footer nav { display: flex; gap: 26px; flex-wrap: wrap; }
-        .sa-footer a:hover { color: #e3c776; }
+        .sa-footer a:hover { color: #e4bb83; }
         .sa-wordmark { display: block; margin: 58px 0 30px; }
         .sa-wordmark svg { display: block; width: 100%; height: auto; }
-        .sa-copyright { border-top: 1px solid #f4f1ea26; padding-top: 18px; font-size: 12px; color: #f4f1ea99; }
+        .sa-copyright { border-top: 1px solid #f3eee426; padding-top: 18px; font-size: 12px; color: #f3eee499; }
         @media (max-width: 600px) { .sa-footer-top { flex-direction: column; } .sa-wordmark { margin-top: 38px; } }
         @media (prefers-reduced-motion: reduce) { .sa-page *, .sa-page *::before, .sa-page *::after { transition: none !important; animation: none !important; } }
 
 
-        .sw-heading { padding: 38px clamp(24px, 6vw, 96px) 44px; border-bottom: 1px solid #14141426; }
+        .sw-heading { padding: 38px clamp(24px, 6vw, 96px) 44px; border-bottom: 1px solid #170f0b26; }
         .sw-back { font-size: 14px; margin-bottom: 44px; }
         .sw-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
         .sw-heading .sa-title { margin: 24px 0 !important; }
         .sw-heading .sa-button { flex-shrink: 0; }
         .sw-email { margin-top: 28px !important; color: #6b675f; font-size: 14px; overflow-wrap: anywhere; }
-        .sw-email span { color: #141414; }
+        .sw-email span { color: #170f0b; }
         .sw-content { min-height: 50vh; padding: 36px clamp(24px, 6vw, 96px) 64px; }
         .sw-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 28px; font-size: 14px; color: #6b675f; }
         .sw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; list-style: none; padding: 0; margin: 0; }
@@ -342,7 +342,7 @@ export default function WishlistPage() {
         .sw-image-link:hover .sw-image img, .sw-image-link:hover .sw-image > svg { transform: scale(1.025); }
         .sw-image-placeholder { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px; height: 100%; color: #6b675f; font-size: 13px; }
         .sw-image-placeholder svg { width: 48%; height: auto; color: #213b40; }
-        .sw-study { position: absolute; bottom: 16px; left: 16px; background: #f4f1eae6; padding: 4px 8px; font-size: 11px; color: #6b675f; }
+        .sw-study { position: absolute; bottom: 16px; left: 16px; background: #f3eee4e6; padding: 4px 8px; font-size: 11px; color: #6b675f; }
         .sw-card-copy { padding-top: 22px; }
         .sw-card h2 { font-size: clamp(28px, 2.6vw, 38px); font-weight: 400; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }
         .sw-price { margin-top: 14px !important; color: #6b675f; font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -351,19 +351,16 @@ export default function WishlistPage() {
         .sw-item-error { font-size: 13px; color: #842727; padding-top: 14px; }
         .sw-notice { border-left: 2px solid #213b40; background: #213b4009; padding: 14px 18px; margin-bottom: 24px !important; font-size: 14px; }
         .sw-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-        .sw-state { min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; padding: 40px; border: 1px solid #14141426; }
+        .sw-state { min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px; padding: 40px; border: 1px solid #170f0b26; }
         .sw-state h2 { font-size: clamp(42px, 5vw, 64px); font-weight: 400; line-height: 1; letter-spacing: -.03em; }
         .sw-empty { align-items: center; text-align: center; padding: 54px 24px; }
         .sw-empty-symbol { width: 100px; margin-bottom: 12px; color: #213b40; }
         .sw-empty-symbol svg { display: block; width: 100%; height: auto; }
         .sw-help { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #6b675f; margin-top: 44px; }
-        .sw-help a { color: #141414; }
+        .sw-help a { color: #170f0b; }
         @media (max-width: 1000px) { .sw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sw-heading-row { flex-direction: column; align-items: flex-start; } }
         @media (max-width: 600px) { .sw-grid { grid-template-columns: 1fr; gap: 38px; } .sw-heading .sa-title { font-size: 64px; } .sw-card h2 { font-size: 36px; } .sw-toolbar { flex-wrap: wrap; } .sw-state { padding: 32px 24px; } .sw-back { margin-bottom: 30px; } }
       `}</style>
     </div>
   );
 }
-
-
-

@@ -7,13 +7,13 @@ import { AuthProvider } from "./auth-provider";
 const siteTitle = "SYMNOR | A symphony of light.";
 
 const siteDescription =
-  "The First Wing begins with the Eighth Door Chain. Join the list for Chapter 01. Tangier and Amsterdam.";
+  "SYMNOR Amsterdam. Discover The First Wing and join the list for Chapter 01, Afterglow.";
 
 const shareImage = {
-  url: "/symnor-share.png",
-  width: 1200,
-  height: 630,
-  alt: "SYMNOR — A symphony of light. Tangier / Amsterdam.",
+  url: "/threshold.webp",
+  width: 1585,
+  height: 992,
+  alt: "SYMNOR — A symphony of light. Amsterdam.",
 };
 
 export const metadata: Metadata = {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141414",
+  themeColor: "#110e0b",
 };
 
 export default function RootLayout({
