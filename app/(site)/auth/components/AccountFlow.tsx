@@ -127,7 +127,7 @@ export default function AccountFlow({ mode }: { mode: Mode }) {
         <p className="sf-kicker">Your SYMNOR account</p>
         <p className="sf-display">A place<br />of <em>your own.</em></p>
         <div className="sf-symbol"><BrandMark /></div>
-        <p className="sf-origin">Tangier / Amsterdam</p>
+        <p className="sf-origin">Amsterdam</p>
       </section>
       <section className="sf-panel" aria-labelledby="sf-title" aria-busy={stage === "checking" || busy}>
         <div className="sf-content">
@@ -145,7 +145,7 @@ export default function AccountFlow({ mode }: { mode: Mode }) {
               ? "Welcome to SYMNOR. Sign in with your email address and password to view your account."
               : "Your new password is ready. Sign in with it to continue to your account."}</p>
             <Link className="sf-button" href="/login">Sign in to your account</Link>
-            <Link className="sf-link" href="/shop">Explore the collection</Link>
+            <Link className="sf-link" href="/shop">Explore Chapter 01</Link>
           </>}
 
           {mode === "forgot" && <>
@@ -189,16 +189,16 @@ export default function AccountFlow({ mode }: { mode: Mode }) {
     </main>
     <footer className="sf-footer"><p>SYMNOR — A symphony of light.</p><Link href="/">Return home</Link></footer>
     <style>{`
-      .sf-page{min-height:100vh;padding-top:83px;background:#f4f1ea;color:#141414;font-family:Arial,sans-serif;font-size:16px;line-height:1.65}
+      .sf-page{min-height:100vh;padding-top:83px;background:#f3eee4;color:#170f0b;font-family:Arial,sans-serif;font-size:16px;line-height:1.65}
       .sf-page *{box-sizing:border-box}.sf-page p,.sf-page h1{margin:0}.sf-page a{color:inherit}.sf-page :focus-visible{outline:2px solid #8c6b16;outline-offset:5px}
       .sf-layout{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 155px)}
-      .sf-intro{padding:clamp(32px,5vw,80px);background:#213b40;color:#f4f1ea;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-      .sf-kicker{font-size:14px;letter-spacing:.13em;text-transform:uppercase}.sf-display{font-family:Georgia,serif;font-size:clamp(64px,7vw,112px);letter-spacing:-.045em;line-height:.98;margin-top:40px!important;font-weight:400}.sf-display em{font-weight:400;color:#e3c776}
-      .sf-symbol{color:#e3c776;width:min(78%,330px);margin:38px auto}.sf-symbol svg{display:block;width:100%;height:auto}.sf-origin{font-size:14px;color:#f4f1eabf}
+      .sf-intro{padding:clamp(32px,5vw,80px);background:#213b40;color:#f3eee4;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+      .sf-kicker{font-size:14px;letter-spacing:.13em;text-transform:uppercase}.sf-display{font-family:Georgia,serif;font-size:clamp(64px,7vw,112px);letter-spacing:-.045em;line-height:.98;margin-top:40px!important;font-weight:400}.sf-display em{font-weight:400;color:#e4bb83}
+      .sf-symbol{color:#e4bb83;width:min(78%,330px);margin:38px auto}.sf-symbol svg{display:block;width:100%;height:auto}.sf-origin{font-size:14px;color:#f3eee4bf}
       .sf-panel{padding:clamp(30px,5vw,80px);display:flex;align-items:center}.sf-content{width:100%;max-width:500px;margin:auto}
       .sf-panel .sf-kicker{color:#68665f;margin-bottom:26px}.sf-panel h1{font-family:Georgia,serif;font-size:clamp(38px,4vw,60px);font-weight:400;line-height:1.08;letter-spacing:-.03em}.sf-copy{margin-top:24px!important;color:#595a53}
-      .sf-form{display:grid;gap:12px;margin-top:30px}.sf-form label{font-size:16px}.sf-form label:not(:first-child){margin-top:10px}.sf-form input,.sf-form select{font:inherit;width:100%;min-width:0;min-height:52px;padding:12px;border:1px solid #aeb2a7;border-radius:0;color:#141414;background:#fffefa}.sf-form select{appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23213b40' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
-      .sf-button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 22px;background:#213b40;color:#f4f1ea!important;border:1px solid #213b40;text-decoration:none;font:inherit;cursor:pointer;margin-top:24px}.sf-button:hover{background:#152b2f}.sf-form .sf-button{margin-top:14px}.sf-button:disabled{opacity:.6;cursor:default}
+      .sf-form{display:grid;gap:12px;margin-top:30px}.sf-form label{font-size:16px}.sf-form label:not(:first-child){margin-top:10px}.sf-form input,.sf-form select{font:inherit;width:100%;min-width:0;min-height:52px;padding:12px;border:1px solid #aeb2a7;border-radius:0;color:#170f0b;background:#fffefa}.sf-form select{appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23213b40' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+      .sf-button{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 22px;background:#213b40;color:#f3eee4!important;border:1px solid #213b40;text-decoration:none;font:inherit;cursor:pointer;margin-top:24px}.sf-button:hover{background:#152b2f}.sf-form .sf-button{margin-top:14px}.sf-button:disabled{opacity:.6;cursor:default}
       .sf-link{display:block;width:fit-content;margin-top:24px;text-underline-offset:5px}.sf-help{font-size:14px;margin-top:36px!important;color:#68665f}.sf-help a{text-underline-offset:4px}
       .sf-alert,.sf-notice{padding:14px 16px;font-size:16px;border-left:2px solid #213b40;background:#213b400c}.sf-alert{border-color:#842727;background:#84272708;color:#842727}.sf-password-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.sf-show{font:inherit;font-size:14px;border:0;background:none;color:#595a53;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:5px}
       .sf-footer{min-height:72px;padding:22px clamp(24px,5vw,80px);display:flex;justify-content:space-between;gap:16px;border-top:1px solid #d5d4cb;font-size:14px}
