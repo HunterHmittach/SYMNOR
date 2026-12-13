@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import { COLLECTION, GarmentDrawing, type CollectionPiece } from "../shop/first-wing";
+import { COLLECTION, GarmentDrawing } from "../shop/first-wing";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -63,7 +63,7 @@ function SymnorWordmark() {
 
 export default function AboutPage() {
   const [quarterTurn, setQuarterTurn] = useState(false);
-  const [activePiece, setActivePiece] = useState<CollectionPiece>(COLLECTION[0]);
+  const activePiece = COLLECTION[0];
 
   return (
     <div className={`symnor-story-page ${bodyFont.className}`}>
@@ -192,26 +192,14 @@ export default function AboutPage() {
             </h2>
           </div>
           <p>
-            Two zip hoodies, two tees, two trousers, a chain and a cap.
-            Eight pieces forming the first chapter.
+            The First Wing unfolds one piece at a time. Chapter 01 begins with a star in sterling silver.
           </p>
         </div>
 
         <div className="symnor-archive">
-          <div className="symnor-archive-list" role="group" aria-label="Choose a collection study">
-            {COLLECTION.map((piece) => (
-              <button
-                type="button"
-                key={piece.slug}
-                aria-pressed={activePiece.slug === piece.slug}
-                aria-controls="symnor-active-study"
-                className={activePiece.slug === piece.slug ? "is-active" : ""}
-                onClick={() => setActivePiece(piece)}
-              >
-                <span>{piece.name}</span>
-                <span className="symnor-archive-type">{piece.type}</span>
-              </button>
-            ))}
+          <div className="symnor-archive-list">
+            <p className="symnor-story-label">Chapter 01 · The inscription</p>
+            <p style={{ marginTop: 24, fontSize: 28 }} className={displayFont.className}>“Long after a star has faded, its light travels on.”</p>
           </div>
 
           <article id="symnor-active-study" className="symnor-active-study" aria-labelledby="symnor-active-piece-name">
@@ -228,7 +216,7 @@ export default function AboutPage() {
             </div>
           </article>
         </div>
-        <p className="symnor-archive-note">Design studies for the first collection, planned for 31 December 2027.</p>
+        <p className="symnor-archive-note">The designer’s proof is marked 0/100. One hundred numbered pieces follow.</p>
       </section>
 
       <section className="symnor-principles" aria-labelledby="symnor-principles-heading">
@@ -251,12 +239,12 @@ export default function AboutPage() {
       </section>
 
       <section className="symnor-story-ending" aria-labelledby="symnor-ending-heading">
-        <p className="symnor-story-label">The First Wing · 31 December 2027</p>
+        <p className="symnor-story-label">The First Wing · Chapter 01</p>
         <h2 id="symnor-ending-heading" className={displayFont.className}>
           The story<br /><em>takes form.</em>
         </h2>
         <div className="symnor-ending-links">
-          <Link href="/shop" className="symnor-story-button">Explore the collection</Link>
+          <Link href="/shop" className="symnor-story-button">Discover the chain</Link>
           <Link href="/contact" className="symnor-story-link">Contact the house</Link>
         </div>
       </section>
@@ -268,7 +256,7 @@ export default function AboutPage() {
         <div className="symnor-story-footer-bottom">
           <span>Tangier / Amsterdam</span>
           <nav aria-label="Footer">
-            <Link href="/shop">Collection</Link>
+            <Link href="/shop">The chain</Link>
             <Link href="/about" aria-current="page">Story</Link>
             <Link href="/contact">Contact</Link>
           </nav>

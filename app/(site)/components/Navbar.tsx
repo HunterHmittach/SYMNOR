@@ -167,7 +167,7 @@ export default function Navbar() {
     <div className={`symnor-navigation ${bodyFont.className}`}>
       <header className="symnor-nav-header">
         <nav aria-label="Primary" className="symnor-nav-primary">
-          <Link href="/shop" aria-current={collectionActive ? "page" : undefined}>Collection</Link>
+          <Link href="/shop" aria-current={collectionActive ? "page" : undefined}>The chain</Link>
           <Link href="/about" aria-current={storyActive ? "page" : undefined}>Story</Link>
           <Link href="/contact" aria-current={contactActive ? "page" : undefined}>Contact</Link>
         </nav>
@@ -178,7 +178,7 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="Secondary" className="symnor-nav-secondary">
-          <Link href="/shop">The First Wing</Link>
+          <Link href="/">The First Wing</Link>
           <Link href={accountHref} prefetch={false} aria-current={accountActive ? "page" : undefined}>Account</Link>
           <button type="button" className="symnor-access-button" onClick={openAccess} aria-haspopup="dialog">Private access</button>
         </nav>
@@ -207,7 +207,7 @@ export default function Navbar() {
         <>
           <button type="button" className="symnor-menu-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)} tabIndex={-1} />
           <nav id="symnor-mobile-menu" className="symnor-mobile-menu" aria-label="Mobile navigation">
-            <Link href="/shop" aria-current={collectionActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Collection</Link>
+            <Link href="/shop" aria-current={collectionActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>The chain</Link>
             <Link href="/about" aria-current={storyActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Story</Link>
             <Link href="/contact" aria-current={contactActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Contact</Link>
             <Link href={accountHref} prefetch={false} aria-current={accountActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Account</Link>
@@ -230,16 +230,16 @@ export default function Navbar() {
       >
         <div className="symnor-access-panel">
           <div className="symnor-access-top">
-            <p>The First Wing · 2027</p>
+            <p>The First Wing · Chapter 01</p>
             <button type="button" className="symnor-access-close" onClick={() => setAccessOpen(false)} aria-label="Close private access">×</button>
           </div>
           <h2 id="symnor-access-title" className={displayFont.className}>
-            {requestSent ? "Request received." : "An early beginning."}
+            {requestSent ? "Request received." : "Eighth Door Chain."}
           </h2>
           <p id="symnor-access-description" className="symnor-access-description">
             {requestSent
-              ? "Thank you for your interest in SYMNOR. We will contact you about early access to The First Wing."
-              : "Leave your details to request early access to the first SYMNOR collection."}
+              ? "Thank you for your interest in SYMNOR. We will contact you about early access to the Eighth Door Chain."
+              : "Leave your details to request early access to the Eighth Door Chain."}
           </p>
 
           {requestSent ? (
@@ -257,7 +257,7 @@ export default function Navbar() {
               <button type="submit" className="symnor-form-submit" disabled={requestLoading}>
                 {requestLoading ? "Submitting…" : "Request access"}
               </button>
-              <p className="symnor-access-consent">By submitting, you ask SYMNOR to contact you about access to The First Wing.</p>
+              <p className="symnor-access-consent">By submitting, you ask SYMNOR to contact you about access to the Eighth Door Chain.</p>
             </form>
           )}
         </div>
