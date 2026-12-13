@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import Pendant from "./components/Pendant";
+import ChapterCover from "./components/Pendant";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -48,7 +48,7 @@ function SymnorWordmark() {
 }
 
 export default function HomePage() {
-  const [showBack, setShowBack] = useState(false);
+
 
   return (
     <div className={`symnor-home ${bodyFont.className}`}>
@@ -59,45 +59,23 @@ export default function HomePage() {
             Eighth Door<br /><em>Chain.</em>
           </h1>
           <p className="symnor-introduction">
-            “Long after a star has faded, its light travels on.”
+            The first piece will be revealed on launch day.
           </p>
           <div className="symnor-hero-links">
             <Link href="/shop" className="symnor-button">
-              Discover the chain
+              Join the list
             </Link>
             <Link href="/about" className="symnor-text-link">
               Our story
             </Link>
           </div>
           <p className="symnor-hero-release">
-            925 sterling silver
-            <span>100 numbered pieces</span>
+            Tangier <span>Amsterdam</span>
           </p>
         </div>
 
         <div className="symnor-symbol-panel">
-          <span className="symnor-light-line" aria-hidden="true" />
-          <button
-            type="button"
-            className="symnor-symbol-button"
-            onClick={() => setShowBack((current) => !current)}
-            aria-label={showBack ? "Show pendant front" : "Show pendant reverse"}
-            aria-pressed={showBack}
-            aria-describedby="symnor-symbol-description"
-          >
-            <Pendant back={showBack} />
-          </button>
-          <div className="symnor-symbol-caption">
-            <span id="symnor-symbol-description">Design study · 0/100</span>
-            <button
-              type="button"
-              className="symnor-turn-control"
-              onClick={() => setShowBack((current) => !current)}
-              aria-pressed={showBack}
-            >
-              {showBack ? "View front" : "View reverse"}
-            </button>
-          </div>
+          <ChapterCover />
         </div>
       </section>
 
@@ -140,7 +118,7 @@ export default function HomePage() {
           <p className="symnor-release-date">
             Chapter 01 · To be announced</p>
           <Link href="/shop" className="symnor-text-link">
-            Explore the edition
+            Join the list
           </Link>
         </div>
       </section>

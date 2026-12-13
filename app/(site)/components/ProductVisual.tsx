@@ -194,6 +194,10 @@ export default function ProductVisual({
   const metal = `url(#${metalId})`;
   const shadow = `url(#${shadowId})`;
 
+  if (useCatalogue && (slug === "eighth-door-chain" || shape === "chain")) {
+    return <div className={className} style={{display:"grid",placeItems:"center",background:"#142326",color:"#f4f1ea"}}>Chapter 01</div>;
+  }
+
   if (image && image !== failedImage) {
     return (
       <img

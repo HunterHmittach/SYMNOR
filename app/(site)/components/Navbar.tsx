@@ -180,7 +180,7 @@ export default function Navbar() {
         <nav aria-label="Secondary" className="symnor-nav-secondary">
           <Link href="/">The First Wing</Link>
           <Link href={accountHref} prefetch={false} aria-current={accountActive ? "page" : undefined}>Account</Link>
-          <button type="button" className="symnor-access-button" onClick={openAccess} aria-haspopup="dialog">Private access</button>
+          <button type="button" className="symnor-access-button" onClick={openAccess} aria-haspopup="dialog">Join the list</button>
         </nav>
 
         <div className="symnor-mobile-actions">
@@ -211,7 +211,7 @@ export default function Navbar() {
             <Link href="/about" aria-current={storyActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Story</Link>
             <Link href="/contact" aria-current={contactActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Contact</Link>
             <Link href={accountHref} prefetch={false} aria-current={accountActive ? "page" : undefined} onClick={() => setMenuOpen(false)}>Account</Link>
-            <button type="button" className="symnor-mobile-access" onClick={openAccess} aria-haspopup="dialog">Request private access</button>
+            <button type="button" className="symnor-mobile-access" onClick={openAccess} aria-haspopup="dialog">Join the list</button>
           </nav>
         </>
       )}
@@ -238,8 +238,8 @@ export default function Navbar() {
           </h2>
           <p id="symnor-access-description" className="symnor-access-description">
             {requestSent
-              ? "Thank you for your interest in SYMNOR. We will contact you about early access to the Eighth Door Chain."
-              : "Leave your details to request early access to the Eighth Door Chain."}
+              ? "Thank you for your interest in SYMNOR. We will contact you about launch updates for the Eighth Door Chain."
+              : "Leave your details to request launch updates for the Eighth Door Chain."}
           </p>
 
           {requestSent ? (
@@ -255,7 +255,7 @@ export default function Navbar() {
               <input id="symnor-access-email" name="email" type="email" autoComplete="email" required maxLength={254} disabled={requestLoading} />
               {requestError && <p role="alert" className="symnor-access-error">{requestError}</p>}
               <button type="submit" className="symnor-form-submit" disabled={requestLoading}>
-                {requestLoading ? "Submitting…" : "Request access"}
+                {requestLoading ? "Submitting…" : "Join the list"}
               </button>
               <p className="symnor-access-consent">By submitting, you ask SYMNOR to contact you about access to the Eighth Door Chain.</p>
             </form>
