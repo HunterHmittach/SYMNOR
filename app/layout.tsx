@@ -7,7 +7,7 @@ import { AuthProvider } from "./auth-provider";
 const siteTitle = "SYMNOR | A symphony of light.";
 
 const siteDescription =
-  "The First Wing begins with the Eighth Door Chain. Discover the first numbered silver edition from SYMNOR, Tangier and Amsterdam.";
+  "The First Wing begins with the Eighth Door Chain. Join the list for Chapter 01. Tangier and Amsterdam.";
 
 const shareImage = {
   url: "/symnor-share.png",

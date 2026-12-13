@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
-import { COLLECTION, GarmentDrawing } from "../shop/first-wing";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -63,7 +62,7 @@ function SymnorWordmark() {
 
 export default function AboutPage() {
   const [quarterTurn, setQuarterTurn] = useState(false);
-  const activePiece = COLLECTION[0];
+
 
   return (
     <div className={`symnor-story-page ${bodyFont.className}`}>
@@ -192,31 +191,11 @@ export default function AboutPage() {
             </h2>
           </div>
           <p>
-            The First Wing unfolds one piece at a time. Chapter 01 begins with a star in sterling silver.
+            The First Wing unfolds one piece at a time. Each design will be revealed on its release day.
           </p>
         </div>
 
-        <div className="symnor-archive">
-          <div className="symnor-archive-list">
-            <p className="symnor-story-label">Chapter 01 · The inscription</p>
-            <p style={{ marginTop: 24, fontSize: 28 }} className={displayFont.className}>“Long after a star has faded, its light travels on.”</p>
-          </div>
-
-          <article id="symnor-active-study" className="symnor-active-study" aria-labelledby="symnor-active-piece-name">
-            <div className="symnor-archive-drawing">
-              <GarmentDrawing piece={activePiece} />
-            </div>
-            <div className="symnor-archive-copy">
-              <p className="symnor-story-label">Collection study · {activePiece.color}</p>
-              <h3 id="symnor-active-piece-name" className={displayFont.className}>{activePiece.name}</h3>
-              <p>{activePiece.story}</p>
-              <Link href={`/shop/${activePiece.slug}`} className="symnor-story-link">
-                Explore {activePiece.name}
-              </Link>
-            </div>
-          </article>
-        </div>
-        <p className="symnor-archive-note">The designer’s proof is marked 0/100. One hundred numbered pieces follow.</p>
+        <p className="symnor-archive-note"><Link href="/shop" className="symnor-story-link">Join the Chapter 01 list</Link></p>
       </section>
 
       <section className="symnor-principles" aria-labelledby="symnor-principles-heading">
@@ -244,7 +223,7 @@ export default function AboutPage() {
           The story<br /><em>takes form.</em>
         </h2>
         <div className="symnor-ending-links">
-          <Link href="/shop" className="symnor-story-button">Discover the chain</Link>
+          <Link href="/shop" className="symnor-story-button">Chapter 01</Link>
           <Link href="/contact" className="symnor-story-link">Contact the house</Link>
         </div>
       </section>

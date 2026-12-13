@@ -1,6 +1,5 @@
 "use client";
 
-import Pendant from "../components/Pendant";
 
 export type CollectionGroup = "upper" | "lower" | "accessories";
 export type CollectionFilter = "all" | CollectionGroup;
@@ -29,16 +28,16 @@ export const COLLECTION: CollectionPiece[] = [{
   name: "Eighth Door Chain",
   type: "Jewellery",
   category: "accessories",
-  color: "Silver",
-  tone: "#b7b6b2",
-  accent: "#222222",
+  color: "",
+  tone: "#142326",
+  accent: "#ebe7dd",
   shape: "chain",
-  story: "Eight polished facets catch the light as you move. Run a finger along the silver edge to find eight fine grooves. Turn the pendant over to read the words cut into the silver.",
-  material: "925 sterling silver",
-  fit: "Fine cable chain · 55 cm",
-  detail: "32 × 22 mm pendant · satin silver above a fine stardust texture",
+  story: "Revealed on launch day.",
+  material: "",
+  fit: "",
+  detail: "",
 }];
 
 export function GarmentDrawing({ piece, className }: { piece: CollectionPiece; className?: string }) {
-  return piece.shape === "chain" ? <Pendant className={className} /> : null;
+  return <div className={className} style={{display:"grid",placeItems:"center",background:"#142326",color:"#f4f1ea"}}>Chapter {piece.index}</div>;
 }

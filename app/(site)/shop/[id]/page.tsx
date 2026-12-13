@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import supabase from "@/lib/supabase";
-import Pendant from "../../components/Pendant";
+import ChapterCover from "../../components/Pendant";
 import { COLLECTION, type CollectionPiece } from "../first-wing";
 
 const displayFont = Cormorant_Garamond({
@@ -15,7 +15,6 @@ const displayFont = Cormorant_Garamond({
   display: "swap",
 });
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
-const SIZES = ["XS", "S", "M", "L", "XL"];
 
 function SymnorWordmark() {
   return (
@@ -80,8 +79,7 @@ export default function ProductPage() {
 }
 
 function ProductDetails({ product }: { product: CollectionPiece }) {
-  const [back, setBack] = useState(false);
-  const [selectedSize, setSelectedSize] = useState<string | null>(null);
+
   const [accessOpen, setAccessOpen] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
   const [requestLoading, setRequestLoading] = useState(false);
@@ -150,72 +148,23 @@ function ProductDetails({ product }: { product: CollectionPiece }) {
       <section className="symnor-product-layout" aria-labelledby="symnor-product-title">
         <figure
           className="symnor-product-stage"
-          style={{ background: product.category === "accessories" ? "#cbc7be" : "#d7d3ca" }}
+
         >
-          <Pendant back={back} className="symnor-product-drawing" />
-          <button type="button" className="symnor-flip" onClick={() => setBack(!back)}>
-            {back ? "View front" : "View reverse · 0/100"} ↻
-          </button>
+          <ChapterCover />
         </figure>
 
         <div className="symnor-product-copy">
           <p className="symnor-product-label">The First Wing · Chapter {product.index}</p>
           <h1 id="symnor-product-title" className={displayFont.className}>{product.name}</h1>
-          <p className="symnor-product-description">{product.story}</p>
-          <blockquote className={displayFont.className} style={{ fontSize: "1.65rem", lineHeight: 1.2, marginTop: 22 }}>
-            “Long after a star has faded, its light travels on.”
-          </blockquote>
-
-          <dl className="symnor-product-summary">
-            <div><dt>Colour</dt><dd>{product.color}</dd></div>
-            <div><dt>Edition</dt><dd>1/100 – 100/100</dd></div>
-          </dl>
-
-          {product.category !== "accessories" && (
-            <fieldset className="symnor-size-selection" aria-describedby="symnor-size-note">
-              <legend>Preview size</legend>
-              <div className="symnor-size-buttons">
-                {SIZES.map((size) => (
-                  <button
-                    key={size}
-                    type="button"
-                    aria-pressed={selectedSize === size}
-                    aria-label={`Preview size ${size}`}
-                    onClick={() => setSelectedSize(size)}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-              <p id="symnor-size-note">Final sizing will be confirmed after sampling.</p>
-            </fieldset>
-          )}
-
+          <p className="symnor-product-description">Our first piece stays under wraps until launch day. Join the list to hear when Chapter 01 opens.</p>
           <div className="symnor-product-release">
             <span>Planned release</span>
             <span>To be announced</span>
           </div>
           <button type="button" className="symnor-product-request" onClick={openAccess} aria-haspopup="dialog">
-            Request private access
+            Join the list
           </button>
-          <p className="symnor-product-access-note">The designer’s proof, 0/100, stays in the archive.</p>
-
-          <dl className="symnor-product-details">
-            {[
-              ["Material", product.material],
-              ["Chain", product.fit],
-              ["Details", product.detail],
-            ].map(([term, description]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{description}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="symnor-product-sampling-note">
-            Collection design study. Materials, measurements and details will
-            be confirmed through final sampling.
-          </p>
+          <p className="symnor-product-access-note">Joining the list does not reserve a piece.</p>
         </div>
       </section>
 
@@ -256,8 +205,8 @@ function ProductDetails({ product }: { product: CollectionPiece }) {
           </h2>
           <p id="symnor-product-access-description" className="symnor-product-access-description">
             {requestSent
-              ? "Thank you for your interest in SYMNOR. We will contact you about early access to the Eighth Door Chain."
-              : "Leave your details to request early access to the Eighth Door Chain."}
+              ? "Thank you for your interest in SYMNOR. We will contact you about launch updates for the Eighth Door Chain."
+              : "Leave your details to request launch updates for the Eighth Door Chain."}
           </p>
 
           {requestSent ? (
@@ -273,7 +222,7 @@ function ProductDetails({ product }: { product: CollectionPiece }) {
               <input id="symnor-product-access-email" name="email" type="email" autoComplete="email" required maxLength={254} disabled={requestLoading} />
               {requestError && <p role="alert" className="symnor-product-access-error">{requestError}</p>}
               <button type="submit" className="symnor-product-submit" disabled={requestLoading}>
-                {requestLoading ? "Submitting…" : "Request access"}
+                {requestLoading ? "Submitting…" : "Join the list"}
               </button>
               <p className="symnor-product-access-consent">By submitting, you ask SYMNOR to contact you about access to the Eighth Door Chain.</p>
             </form>
