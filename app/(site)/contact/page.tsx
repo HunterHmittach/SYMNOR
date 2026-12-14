@@ -79,11 +79,11 @@ export default function ContactPage() {
   }
 
  return <House><section className="inner formpage">
-  <div className="city" aria-hidden="true"/>
+  
   <article className="copy"><div className="label">SYMNOR &nbsp; / &nbsp; Amsterdam</div><h1>Get in <i>touch.</i></h1>
    <p>For questions about a piece, an order or the house, write to us here.</p>
    <details><summary>When does Chapter 01 open?</summary><p>We’ll announce the date on the waiting list. <Link href="/join"><u>Join the list</u></Link></p></details>
-   <details><summary>Can I reserve a piece?</summary><p>The waiting list is for launch announcements. It doesn’t reserve a piece.</p></details>
+   <details><summary>Can I reserve a piece?</summary><p>Members get priority access and an exclusive offer. A place on the list does not reserve a chain.</p></details>
    <a className="textlink" href={"mailto:"+SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
   </article>
   {submitState==="sent"?<div ref={successRef} tabIndex={-1} role="status"><h2>Message sent.</h2><p>Thank you for getting in touch.</p><button className="textlink" onClick={startAnotherMessage}>Send another message <Arrow/></button></div>:

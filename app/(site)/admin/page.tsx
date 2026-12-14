@@ -116,6 +116,37 @@ function RevenueChart({ rows }: { rows: Snapshot['trend'] }) {
   </>;
 }
 
+function OwnerList(){
+  const [page,setPage]=useState(0);
+  const [refresh,reload]=useState(0);
+  const [result,setResult]=useState<{entries:{name:string;email:string}[];total:number}|null>(null);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    const abort=new AbortController();
+    setResult(null);setFailed(false);
+    async function read(){
+      const {data}=await supabase.auth.getSession();
+      if(!data.session)throw new Error();
+      const response=await fetch("/api/admin/dashboard?view=waitlist&page="+page,{headers:{Authorization:"Bearer "+data.session.access_token},cache:"no-store",signal:abort.signal});
+      if(!response.ok)throw new Error();
+      const payload=await response.json();
+      if(!abort.signal.aborted)setResult(payload);
+    }
+    read().catch(()=>{if(!abort.signal.aborted)setFailed(true)});
+    return ()=>abort.abort();
+  },[page,refresh]);
+  return <section className="panel" style={{marginBottom:24}}>
+    <div className="panel-heading"><div><h2>Join the list {result && " · "+result.total}</h2><p>Owner only · All signups, including earlier requests</p></div>
+    <button className="button" onClick={()=>reload(v=>v+1)}>Refresh</button></div>
+    {failed?<p role="alert">Could not load the list. Refresh to retry.</p>:!result?<p>Loading…</p>:
+    <details style={{padding:"14px 22px"}}><summary style={{cursor:"pointer"}}>View names and email addresses</summary>
+    {result.total===0?<p>No signups yet.</p>:<div className="table-scroll"><table><thead><tr><th>Name</th><th>Email</th></tr></thead><tbody>
+    {result.entries.map((entry,i)=><tr key={i}><td>{entry.name}</td><td>{entry.email}</td></tr>)}</tbody></table></div>}
+    </details>}
+    {result && (page>0||result.total>50) && <div className="panel-heading"><button className="button" disabled={!page} onClick={()=>setPage(page-1)}>Previous</button>Page {page+1}<button className="button" disabled={(page+1)*50>=result.total} onClick={()=>setPage(page+1)}>Next</button></div>}
+  </section>
+}
+
 export default function AdminPage() {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [days, setDays] = useState(30);
@@ -235,6 +266,7 @@ export default function AdminPage() {
           {snapshot && !signIn && !denied && <>
             <div className="update-line"><span>Updated {date(snapshot.generated_at, true)}</span><span>Amsterdam time · EUR</span></div>
             {activeTab === 'overview' && <>
+              {owner && <OwnerList key={snapshot.viewer_email}/>}
               {metrics ? <div className="metrics"><Metric title="Paid order value" value={money(metrics.paid_value)} note={growth === null ? 'No paid value in the previous period' : `${growth >= 0 ? '+' : ''}${growth.toFixed(1)}% vs previous ${snapshot.days} days`} /><Metric title="Orders placed" value={number(metrics.orders)} note={`${number(metrics.paid_orders)} recorded as paid`} /><Metric title="Average paid order" value={money(metrics.average_order)} note="Across paid orders in this period" /><Metric title="Paying customers" value={number(metrics.customers)} note="Unique accounts or guest emails" /></div> : <div className="metrics"><Metric title="Orders placed" value={number(snapshot.order_count)} note={`In the selected ${snapshot.days} day period`} /><Metric title="To fulfil" value={number(snapshot.to_fulfil || 0)} note="All-time paid or processing orders" /><Metric title="Pending payments" value={number(snapshot.pending_payments || 0)} note="All-time orders awaiting payment" /><Metric title="Products" value={number(snapshot.product_count)} note="Current catalogue entries" /></div>}
               {metrics && <div className="overview-grid"><section className="panel"><div className="panel-heading"><div><h2>Order value over time</h2><p>{date(snapshot.from)} – {date(snapshot.to)} · by order placement date</p></div><span className="subtle">EUR</span></div><RevenueChart rows={snapshot.trend} /><p className="chart-note">Includes paid, processing and fulfilled orders. Cancelled and refunded order statuses are excluded. Stripe refunds are not reconciled here; this is recorded order value, not net revenue.</p></section><section className="panel bestsellers"><div className="panel-heading"><div><h2>Leading pieces</h2><p>Ranked by paid item value</p></div></div>{snapshot.top_pieces.length ? <ol>{snapshot.top_pieces.map((piece, i) => <li key={`${piece.product_id}-${i}`}><span className="rank">{String(i + 1).padStart(2, '0')}</span><div><strong>{piece.name}</strong><small>{number(piece.units)} {Number(piece.units) === 1 ? 'piece' : 'pieces'} sold</small></div><b>{money(piece.value)}</b></li>)}</ol> : <Empty title="Your first bestsellers start here.">Paid order items will reveal the pieces people return to.</Empty>}</section></div>}
               {canReadOrders && <div className="work-queues"><button type="button" onClick={() => { selectTab('orders'); setStatusFilter('to_fulfil'); }}><div><span>To fulfil · all time</span><strong>{number(snapshot.to_fulfil || 0)}</strong></div><p>Paid or processing orders. The order list below follows your selected date range.</p></button><button type="button" onClick={() => { selectTab('orders'); setStatusFilter('pending'); }}><div><span>Pending payments · all time</span><strong>{number(snapshot.pending_payments || 0)}</strong></div><p>Orders with a pending payment state, including unfinished checkouts.</p></button></div>}

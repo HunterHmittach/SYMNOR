@@ -40,6 +40,16 @@ export async function GET(req: Request) {
     const { data, error } = await supabaseAdmin.rpc("symnor_admin_snapshot", { p_actor: userId, p_days: Number(raw) });
     if (error) return failure(error);
     if (!data) return reply({ error: "No workspace data was returned." }, 503);
+    const params = new URL(req.url).searchParams;
+    if (params.get("view") === "waitlist") {
+      if (data.role !== "owner") return reply({error:"Owner access required."},403);
+      const page = Number(params.get("page") || 0);
+      if (!Number.isInteger(page) || page < 0 || page > 100000) return reply({error:"Invalid page."},400);
+      const list = await supabaseAdmin.from("access_requests").select("name,email",{count:"exact"})
+        .order("email").range(page*50,page*50+49);
+      if (list.error) return failure(list.error);
+      return reply({entries:list.data,total:list.count});
+    }
     return reply(data);
   } catch {
     return reply({ error: "The workspace is temporarily unavailable." }, 503);

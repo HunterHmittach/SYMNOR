@@ -1,6 +1,6 @@
 "use client";
 import {useState,useRef,type FormEvent} from "react";
-import supabase from "@/lib/supabase";
+
 import Link from "next/link";
 import House from "../components/House";
 import { Arrow } from "../components/Identity";
@@ -9,6 +9,7 @@ export default function Join(){
   const [requestSent, setRequestSent] = useState(false);
   const [requestLoading, setRequestLoading] = useState(false);
   const [requestError, setRequestError] = useState("");
+  const [delayed,setDelayed]=useState(false);
   const pendingRef = useRef(false);
   async function submitAccessRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,12 +28,13 @@ export default function Join(){
     setRequestError("");
 
     try {
-      const { error } = await supabase.from("access_requests").insert({ name, email });
-      // Existing requests receive the same acknowledgement.
-      if (error && error.code !== "23505") {
-        setRequestError("We could not save your request. Please try again.");
+      const response=await fetch("/api/afterglow",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,company:values.get("company")})});
+      const result=await response.json();
+      if(!response.ok || !result.joined){
+        setRequestError(response.status===429?"Please wait a minute and try again.":"We could not save your request. Check your details and retry.");
         return;
       }
+      setDelayed(Boolean(result.deliveryDelayed));
       setRequestSent(true);
     } catch {
       setRequestError("We could not connect. Check your connection and try again.");
@@ -45,17 +47,17 @@ export default function Join(){
  return <House><section className="inner formpage signup">
   <div className="art" aria-hidden="true"/>
   <article className="copy"><div className="label">The First Wing &nbsp; / &nbsp; 01</div><h1>Join <i>the list.</i></h1>
-   <p>Be the first to hear when Chapter 01 opens. The design stays under wraps until launch day.</p>
+   <p>Get priority access to Afterglow before the public release, plus an exclusive launch offer for the list.</p>
    <Link href="/shop" className="textlink">About the release <Arrow/></Link>
   </article>
-  {requestSent?<div role="status"><h2>You’re on the list.</h2><p>Thank you for joining us. Watch your inbox for Chapter 01.</p><Link className="textlink" href="/about">Read our story <Arrow/></Link></div>:
+  {requestSent?<div role="status"><h2>You’re on the list.</h2><p>You’ll get priority access and an exclusive offer before the public release. We’ll send the details by email.{delayed && " Your place is saved, but we couldn’t send your confirmation. Please contact us if you need help."}</p><Link className="textlink" href="/about">Read our story <Arrow/></Link></div>:
   <form onSubmit={submitAccessRequest} aria-busy={requestLoading}>
-   <h2>Launch updates</h2>
+   <h2>Priority access</h2><input hidden name="company" tabIndex={-1} autoComplete="off"/>
    <label>First name<input name="name" autoComplete="given-name" required minLength={2} maxLength={80} placeholder="Your name"/></label>
    <label>Email address<input name="email" type="email" required autoComplete="email" maxLength={254} placeholder="you@example.com"/></label>
    {requestError&&<p role="alert">{requestError}</p>}
    <button className="action" disabled={requestLoading}>{requestLoading?"Joining…":"Join the list"} <Arrow/></button>
-   <small>By joining, you ask SYMNOR to email you about Chapter 01. Joining the list does not reserve a piece.</small>
+   <small>By joining, you agree to receive Afterglow access and offer emails from SYMNOR. Reply to opt out. No piece is reserved.</small>
   </form>}
  </section></House>;
 }
