@@ -24,9 +24,9 @@ export default function Chapter(){
  </section>
  <section className="chapters answers">
   <div className="label">Before the release</div><h2>Good to <i>know.</i></h2>
-  <details open><summary>When does Afterglow launch?</summary><p>The date is still to be announced. We’ll email the list first, with the time and instructions for priority access.</p></details>
-  <details><summary>What does priority access include?</summary><p>You’ll get an earlier opportunity to buy and an exclusive offer before public sales open. Joining is free and does not reserve a chain.</p></details>
-  <details><summary>When can I see the chain?</summary><p>The full design, dimensions and price will be available on launch day, before you decide whether to buy.</p></details>
+  <details name="afterglow-faq" open><summary>When does Afterglow launch?</summary><p>The date is still to be announced. We’ll email the list first, with the time and instructions for priority access.</p></details>
+  <details name="afterglow-faq"><summary>What does priority access include?</summary><p>You’ll get an earlier opportunity to buy and an exclusive offer before public sales open. Joining is free and does not reserve a chain.</p></details>
+  <details name="afterglow-faq"><summary>When can I see the chain?</summary><p>The full design, dimensions and price will be available on launch day, before you decide whether to buy.</p></details>
   <div className="sub"><Link href="/join" className="action">Join the list <Arrow/></Link><Link href="/about#chapters" className="textlink">All chapters <Arrow/></Link></div>
  </section></House>;
 }
