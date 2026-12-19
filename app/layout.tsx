@@ -1,7 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/react";
+import CookiePreferences from "./CookiePreferences";
 import { AuthProvider } from "./auth-provider";
 
 const siteTitle = "SYMNOR | A symphony of light.";
@@ -53,7 +53,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-[#f4f1ea] text-black">
         <AuthProvider>{children}</AuthProvider>
-        <Analytics />
+        <CookiePreferences />
       </body>
     </html>
   );
